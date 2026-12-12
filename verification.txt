@@ -1,0 +1,9 @@
+Released row inputs including release position: 53248
+Unreleased finite-list inversions with sentinel: 1792
+Prefix comparisons before release: 44288
+Conditional fair prefix law: exact counts on lengths 5, 3 and 2.
+Adaptive three-test policies including abstention: 2187
+Prefix-free pending sets under increasing oracle approximations: 1728
+Repeated description checks (release order and query set): 384
+Finite join-semilattices: 121 ordered pairs: 2017
+All finite checks passed. The infinite arguments are in the manuscript.

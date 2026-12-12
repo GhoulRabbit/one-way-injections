@@ -1,0 +1,540 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ca}{2^\omega}
+\newcommand{\N}{\mathbb N}
+\newcommand{\la}{\lambda}
+\newcommand{\LT}{\leq_{\mathrm T}}
+\newcommand{\ET}{\equiv_{\mathrm T}}
+\newcommand{\ST}{<_{\mathrm T}}
+\newcommand{\LR}{\leq_{\mathrm{LR}}}
+\newcommand{\ER}{\equiv_{\mathrm{LR}}}
+\newcommand{\LK}{\leq_{\mathrm{LK}}}
+\newcommand{\hp}{\emptyset'}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\Suc}{\operatorname{Succ}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\up}{\upharpoonright}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\bits}{2^{<\omega}}
+\newcommand{\cset}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\hypersetup{pdftitle={One-way injections on Cantor space and the degrees of random reals},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries One-way injections on Cantor space\\ and the degrees of random reals\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We construct a partial computable bijection from a set of fair-coin measure arbitrarily close to one onto Cantor space. It carries normalized input measure to fair-coin measure and preserves Martin-Löf randomness, yet every partial computable randomized inverse has success probability zero. For each computably enumerable set $A$ we obtain a map for which an oracle $W$ permits positive success exactly when $A\LR W$, and almost sure success exactly when $A\LT W$. Taking $A=\hp$ attains the general upper bound of Barmpalias and Zhang. The construction also embeds every countable join-semilattice into the Turing degrees of $2$-randoms with one LR-degree and one jump, with any designated element sent to any prescribed $2$-random degree. In every conull set there is a strictly increasing chain of $2$-randoms whose ideal has no presentation by the columns of a Martin-Löf random real.
+
+\section{Inversion and relative randomness}
+
+Suppose a computation has seen enough of an output to predict whether the first symbol of the input was zero. It is possible to place the answer beyond every bit seen so far. A permutation of the zero indicators can do this without disturbing the output law. There is a difficulty if the prediction never comes. The computation in the forward direction must still produce an infinite output on enough inputs, and it must lose no information about which of them it received.
+
+We let the forward computation proceed provisionally whenever the first symbol is nonzero. In a row that waits forever, the existence of an output determines the initial indicator. All the nonzero symbols are transmitted in their original order. This simple operation will be used independently on countably many rows. The probabilities of a zero on the different rows connect the computational cost of waiting to the Kraft inequality.
+
+\subsection{Definitions and results}
+
+Let $\la$ be fair-coin measure on $\Ca$, the space of infinite binary sequences. A partial computation produces an output bit by bit. Its domain consists of the inputs on which the output is infinite. An oracle $W$ is allowed when explicitly indicated. For $F$ a partial injection and $\Psi$ a proposed inverse let
+\begin{equation}\label{eq:success}
+ \Suc_F(\Psi)=
+ (\la\times\la)\{(Y,R):\Psi(Y,R)\downarrow\in\dom F,\
+                    F(\Psi(Y,R))=Y\}.
+\end{equation}
+Here $\downarrow$ means a full infinite output. A deterministic inverse ignores the independent random tape $R$. All our statements about the availability of an inverse refer to the existence of a single program for the indicated probability of success.
+
+A real is Martin-Löf random relative to $W$ if it avoids the intersection of every uniformly $W$-effectively open sequence $(U_j)$ with $\la(U_j)\le 2^{-j}$. Write $\ML^W$ for this class, $\ML$ in the unrelativized case, and call the members of $\ML^{\hp}$ $2$-random. The relation $A\LR W$ means that $\ML^W\subseteq\ML^A$. Write $A\LT W$ for Turing reducibility, $A'$ for the Turing jump and $A\oplus W$ for the join.
+
+In the formulation of Levin's question used by Barmpalias and Zhang \cite[Definition~3.1]{bz}, a one-way function on the reals is partial computable, has positive domain measure, preserves Martin-Löf randomness and has $\Suc_F(\Psi)=0$ for every partial computable $\Psi$. See \cite[\S2.2]{levin} for the original setting. We work on Cantor space without time bounds.
+
+\begin{theorem}\label{th:spectrum}
+For every computably enumerable set $A$ and integer $b\ge2$ one can construct, uniformly from an enumeration index and $b$, a partial computable bijection
+\[
+ F_{A,b}:D_{A,b}\longrightarrow\Ca,\qquad
+ c_{A,b}=\la(D_{A,b})\ge 1-2^{-b}.
+\]
+Put $F=F_{A,b}$ and $D=D_{A,b}$. The following assertions hold.
+\begin{enumerate}
+\item For every Borel set $E$, $\la(F^{-1}E)=c_{A,b}\la(E)$. The map sends every $X\in D\cap\ML^V$ into $\ML^V$, for every oracle $V$.
+\item A partial $W$-computable randomized inverse has positive success for some program if and only if $A\LR W$. In that case, for each $\varepsilon>0$ there is a deterministic partial $W$-computable inverse with success greater than $1-\varepsilon$.
+\item A partial $W$-computable randomized inverse has success one for some program if and only if $A\LT W$. In that case a deterministic program suffices.
+\end{enumerate}
+\end{theorem}
+
+With $A=\hp$ this gives a one-way injection. Indeed a universal Martin-Löf test relative to $\hp$ excludes some unrelativized randoms, as one sees by using $\hp$ to find a path in a nonempty effectively closed class of randoms. Such a class is obtained by taking the complement of a small component of a universal test. The oracle decides extendibility in its computable tree, and the resulting path is computable in that oracle. The distinction between positive success and success one is genuine. By \cite[Lemma~5.2]{shuffle}, $\hp\LR W$ is equivalent to almost everywhere domination. By \cite[Theorem~1.2]{cgm} there are incomplete computably enumerable oracles of this kind. For each of them the supremum of the achievable probabilities is one but it is not attained.
+
+The success probability in \eqref{eq:success} is measured on the range. Sampling a fair input in $D$, applying $F$, then asking for that input back gives exactly the same probability after normalization. This follows from injectivity and part~1. Thus the construction also gives hardness with the input distribution used in the alternative formulation discussed in \cite[\S3]{bwz}.
+
+\begin{theorem}\label{th:embed}
+Fix any $2$-random $X$, any countable join-semilattice $L$, and any $a\in L$. There are $2$-randoms $X_c$ for $c\in L$ with $X_a=X$ and
+\begin{align*}
+ X_c\LT X_d&\quad\Longleftrightarrow\quad c\le d,\\
+ X_{c\vee d}&\ET X_c\oplus X_d,\\
+ X_c&\ER X,\qquad X_c'\ET X'.
+\end{align*}
+\end{theorem}
+
+The assertion about joins is in the full Turing degrees. The real $X_c\oplus X_d$ itself need not be random. Both upward and downward proper Turing comparisons are possible from each prescribed $2$-random, keeping both its jump and its LR-degree fixed.
+
+For a strictly Turing-increasing sequence $B=(X_n)$ let $[B]$ be the ideal of all reals Turing reducible to some $X_n$. Given $\alpha$, split its bits into uniformly computable disjoint infinite columns and take the increasing sequence of finite initial joins of the columns. Write $[\alpha]$ for its ideal. The convention of deleting indices divisible by $2^i$ at level $i$ in \cite[\S1]{tian} gives this ideal by grouping positive positions by their exact power of two. The single bit in position zero is irrelevant to the degrees.
+
+\begin{theorem}\label{th:chain}
+Every conull subset of $\Ca$ contains a strictly increasing chain $B$ of $2$-randoms with one jump and one LR-degree. For each $X\in B$ there is no $X$-random in $[B]$. Consequently $[B]\ne[\alpha]$ for every $\alpha\in\ML$.
+\end{theorem}
+
+This answers the injectivity question and the ideal questions of the Tianyuan list \cite[pp.~1--3]{tian}. Problem~1.5 and Problem~1.4(1) have affirmative answers. Problems~1.1(2) and~1.2 have negative answers, and Problem~1.3 has an affirmative answer. In Problem~1.2 one may already take the target conull set to be $\ML$. Our no-relative-random assertion quantifies over the \emph{generators} of the chain. If that quantifier in Problem~1.4(3) is read as ranging over the entire ideal, the ideal contains a computable real and the assertion for that real fails. The distinction is substantive.
+
+\subsection{Earlier work}
+
+Barmpalias and Zhang constructed total computable one-way surjections and showed why totality rules out injectivity \cite[Theorems~3.4 and~3.6, Corollary~3.10]{bz}. Barmpalias, Wang and Zhang constructed a partial computable injection hard to invert on the input side \cite[Theorem~4.2]{bwz}. A positive domain alone leaves open whether the image has positive measure. Our row operation keeps the output exactly fair and controls the probability of every output prefix, even from computations that may later stop.
+
+Barmpalias and Zhang proved that almost everywhere dominating oracles suffice for probabilistic inversion of partial computable randomness-preserving injections of positive domain measure \cite[Theorem~5.3]{shuffle}. Theorem~\ref{th:spectrum} makes this upper bound necessary for one fixed example. The coding of prefix-free computations is related to the independent events in the proof of the equivalence of LR- and LK-reducibility by Kjos-Hanssen, Miller and Solomon \cite[Theorem~2.6 and Corollary~2.7]{khs}. Our converse starts from an arbitrary partial randomized computation. It extracts a summable bound on the rows for which a prediction had to be made prematurely.
+
+Barmpalias, Lewis and Soskova showed that every LR-degree contains infinite chains and antichains of Turing degrees and has no maximal Turing degree \cite[Theorem~5.4]{bls}. Theorem~\ref{th:embed} retains $2$-random representatives throughout, prescribes a given one, and preserves joins. The main extra ingredient is an estimate for the total weight of descriptions that have to be issued again when a delayed zero appears.
+
+\section{Moving one indicator}
+
+\subsection{The operation on a row}
+
+Fix an integer $r\ge2$. View a binary stream as successive $r$-bit symbols $a_j$ from $\{0,\ldots,2^r-1\}$, starting with $j=0$. Set
+\[
+ d_j=\ind_{\{a_j=0\}},\qquad p=2^{-r}.
+\]
+The row is determined by its sequence $d$ and the list of its nonzero symbols in order. Under the fair-coin law the indicators are independent Bernoulli variables of parameter $p$. Almost surely the list is infinite and is an independent sequence, uniform on the $2^r-1$ nonzero symbols, independent of $d$. This follows either by conditioning on the zero positions or by generating the indicators and an independent list first.
+
+A row has a release time $t\in\omega\cup\{\infty\}$. Only the finite releases will be enumerated. In a row released at $t<\infty$ move the initial indicator to position $t$. The new indicators $e$ are given by
+\begin{equation}\label{eq:move}
+ e_j=
+ \begin{cases}
+ d_{j+1},& j<t,\\
+ d_0,&j=t,\\
+ d_j,&j>t.
+ \end{cases}
+\end{equation}
+Fill the positions with $e_j=0$ from the original nonzero list, in order. This is a bijection of the entire row space and preserves its probability measure.
+
+For example, using a vertical bar to mark the end of the affected block, the row
+\[
+ (0,5,0,2\mid 7,0,\ldots)
+\]
+at $t=3$ is sent to $(5,0,2,0\mid 7,0,\ldots)$. When the first symbol is nonzero the ordering of its label matters. At the same release time $(5,0,2,0\mid 7,\ldots)$ is sent to $(0,5,0,2\mid 7,\ldots)$. Moving the actual symbol $5$ to the fourth place would give a different output.
+
+In an unreleased row ($t=\infty$) require $d_0=0$. Use $e_j=d_{j+1}$ for every $j$ and the same rule for filling nonzero positions. If the input has only finitely many nonzero symbols, require its last nonzero symbol to be $1$. This last symbol is discarded. The convention is necessary to obtain a bijection even at outputs with finite nonzero lists.
+
+\begin{lemma}\label{lem:row}
+The unreleased operation is a bijection from its stated domain onto the entire row space. The domain has probability $1-p$. The normalized image law is the fair row law.
+\end{lemma}
+\begin{proof}
+Insert a zero \emph{indicator value} $d_0=0$ before $e$ and keep the output nonzero list, appending a single label $1$ exactly when the list is finite. This is the unique inverse. The extra last-label condition removes a null set. Conditional on $d_0=0$, the remaining indicators have the original product law and the infinite nonzero list is still independent and uniform.
+\end{proof}
+
+\subsection{A partial computable product}
+
+Fix a computable pairing $\langle i,k\rangle$ of natural numbers, strictly increasing in each variable and at least $\max(i,k)$. For a real $X$, row $i$ consists of the bits $X(\langle i,k\rangle)$, $k\in\omega$. Let $r_i\ge2$ be computable, $p_i=2^{-r_i}$, and suppose the predicate $t_i=s$ is computable uniformly in the row $i$ and finite stage $s$. Put
+\[
+ S=\{i:t_i=\infty\},\qquad \wt(E)=\sum_{i\in E}p_i .
+\]
+We assume $\wt(S)<\infty$. The domain $D$ is specified by the row conditions above. Let $F$ act independently by \eqref{eq:move} or by the unreleased operation.
+
+\begin{lemma}\label{lem:product}
+The map $F:D\to\Ca$ is a partial computable bijection with
+\begin{equation}\label{eq:mass}
+ c=\la(D)=\prod_{i\in S}(1-p_i)>0,\qquad
+ \la(F^{-1}E)=c\la(E)
+\end{equation}
+for Borel $E$. There is an implementation for which the probability that a specified finite string $\tau$ is ever produced as an initial segment, even on partial runs, is at most $2^{-|\tau|}$.
+\end{lemma}
+
+\begin{proof}
+The bijection is rowwise, including rows with finitely many nonzero entries. The product is positive since $p_i\le1/4$ and their sum over $S$ is finite. Independence and Lemma~\ref{lem:row} give \eqref{eq:mass} on cylinders by taking the product over the finitely many rows used and imposing all remaining domain restrictions. The equality extends to all Borel sets.
+
+To produce output symbol $j$ of row $i$, first read the initial input symbol. If it is zero, wait for release before producing \emph{any} bit of this row. Otherwise a failure to see a release by stage $j$ is enough to use the first case of \eqref{eq:move}. A later release leaves this decision unchanged. When release by stage $j$ is known, \eqref{eq:move} gives the required indicator directly. Once the output indicators through $j$ are known, read the input until the required nonzero labels have appeared. On the domain these searches terminate.
+
+The exceptional last-label restriction is also enforced by the program. For every $i,j$ wait until at least one of the three tests below succeeds.
+\begin{enumerate}
+\item row $i$ is released,
+\item its input symbol at $j$ belongs to $\{0,1\}$,
+\item a later input symbol in that row is nonzero.
+\end{enumerate}
+Require also, for every row, a release or a nonzero first symbol. These are uniformly enumerable open conditions. Before writing the $n$th global bit wait for witnesses to the first $n$ conditions in a fixed enumeration, in addition to the computations of the bits. Thus the program has exactly the indicated domain.
+
+Finally consider the finite set of rows read by the output prefix $\tau$. On each unreleased row represented in $\tau$ the first input symbol must be nonzero. Apart from the null set of finite lists, the prefix produced there agrees with the row map conditional on this event. Released rows have the unconditioned uniform output law. Ignoring all extra waits and restrictions on other rows bounds the requested probability by
+\[
+ 2^{-|\tau|}\!\!\prod_{\substack{i\in S\\\text{row }i\text{ represented in }\tau}}(1-p_i)
+ \ \le\ 2^{-|\tau|}.
+\]
+This estimate does not charge an input for a failure occurring after the prefix was written.
+\end{proof}
+
+\begin{corollary}\label{cor:preserve}
+$F$ preserves Martin-Löf randomness relative to every oracle.
+\end{corollary}
+\begin{proof}
+For an effectively open output set relative to the oracle, enumerate the inputs that have already produced one of its defining prefixes. The resulting set is effectively open relative to the same oracle. Keeping just the prefix-minimal strings in the defining enumeration for the measure estimate gives a disjoint family of output cylinders. Lemma~\ref{lem:product} bounds the input measure by the output measure. Pulling back a test this way proves the result.
+\end{proof}
+
+\section{What a successful inverse must predict}\label{sec:late}
+
+The release times are now fixed, but a proposed inverse need not be aware of our row description. We give a necessary and sufficient condition on an oracle $W$ for inversion with positive probability.
+
+\begin{theorem}\label{th:deadline}
+For the map in Lemma~\ref{lem:product} the following conditions on $W$ are equivalent.
+\begin{enumerate}
+\item There is a partial $W$-computable randomized inverse with positive success.
+\item There is a total $W$-computable function $h:\omega\to\omega$ such that
+\begin{equation}\label{eq:late}
+ \wt\{i:h(i)<t_i<\infty\}<\infty.
+\end{equation}
+\item There is a $W$-computably enumerable superset of $S$ of finite weight.
+\item For every $\varepsilon>0$ a deterministic partial $W$-computable inverse achieves success greater than $1-\varepsilon$.
+\end{enumerate}
+A single partial $W$-computable program achieves success one, with or without a random tape, exactly when $S\LT W$.
+\end{theorem}
+
+\subsection{From a partial program to a bound on late releases}
+
+\begin{proof}[Proof that (1) implies (2)]
+Work with the product law of independent $Y,R$. Let $P$ be the success set of a fixed program $\Psi^W$ of positive success and let $T$ be its domain of infinite output. We have $P\subseteq T$. Let $m_i$ be the length of the shortest output prefix of the program that includes every bit of the first symbol in input row $i$. Let $T_i$ be the event of producing that many bits. Since $m_i\to\infty$,
+\[
+ \Prb(T_i)\longrightarrow\Prb(T).
+\]
+In particular this limit need not be computable in $W$.
+
+Choose a rational $q$ with
+\[
+ \Prb(T)-\tfrac14\Prb(P)<q<\Prb(T).
+\]
+For each $i$ search using $W$ for a finite stage bound $h(i)$ such that the program produces $m_i$ bits within that bound on a clopen event $E_i$ of probability greater than $q$, using only positions strictly below $h(i)$ in $Y,R$. The event is obtained by bounded simulation on all pairs of prefixes of that length, rejecting a run if it queries beyond the prefixes. These clopen events increase to $T_i$ as the bound increases. The search terminates, and $h$ is total $W$-computable with $q$ built in. For all sufficiently large $i$,
+\begin{equation}\label{eq:hit}
+ \Prb(P\cap E_i)\ge \Prb(P)-\big(\Prb(T_i)-q\big)
+ >\tfrac12\Prb(P).
+\end{equation}
+This step obtains a lower bound separately for each row. It needs no common bound on the running time over any positive-measure subset of $P$.
+
+Call row $i$ late if $h(i)<t_i<\infty$. On $E_i$ we have a prediction for the initial zero indicator of row $i$. In a late row the true answer is the zero indicator of symbol $t_i$ in $Y$ on that row. Its bit positions form the block
+\[
+ M_i=\{\langle i,r_it_i+k\rangle:0\le k<r_i\}.
+\]
+Every position in $M_i$ exceeds $h(i)$. The blocks of the late rows are pairwise disjoint.
+
+Order the late rows by increasing $\min M_i$. Test a prediction only on $E_i$. Before testing row $i$, reveal the random tape, the output bits below $\min M_i$ and all the earlier test blocks in their entirety. The event that no earlier test failed, the event $E_i$ and its prediction are then determined. None of $M_i$ has been exposed, even if some earlier block interlaces it. Its zero indicator has conditional probability $p_i$ of being one. Either prediction therefore has conditional error at least $p_i$.
+
+Let $D_i$ be the event that the first observed failure is at $i$. Since every successful computation has passed all its earlier observed tests,
+\[
+ \Prb(D_i)\ge p_i\Prb(E_i\cap\{\text{no earlier failure}\})
+              \ge p_i\Prb(E_i\cap P).
+\]
+These events $D_i$ are disjoint. Summation and \eqref{eq:hit} bound the weight of all sufficiently large late rows by $2/\Prb(P)$. This proves \eqref{eq:late}. In particular, no assumption of independence between the predictions and the success set has been made.
+\end{proof}
+
+\subsection{Reconstruction from deadlines}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{th:deadline}]
+Given (2), take all $i$ still unreleased by stage $h(i)$. The resulting $W$-decidable set contains $S$ and has finite weight by \eqref{eq:late} and the hypothesis on $S$. Conversely, given a cover as in (3), wait until either the row is released or its index is enumerated into the cover. Use that stage as $h(i)$, running the two enumerations synchronously. Every late row then belongs to the cover.
+
+For (2) implies (4), when a release is observed by $h(i)$ use its exact position in the output to recover $d_0$. Otherwise predict $d_0=0$. Independently of this guess, for every $j\ge1$ the other indicators are computable exactly by
+\begin{equation}\label{eq:recovery}
+ d_j=
+ \begin{cases}
+ e_{j-1},&t_i\ge j,\\
+ e_j,&t_i<j .
+ \end{cases}
+\end{equation}
+The comparison needs only the finite release enumeration through stage $j-1$. Recover the nonzero symbols by reading the output list in order. The set $\mathcal U$ of output reals with infinitely many nonzero symbols on every row has full measure, and all these searches terminate there.
+
+The only possible error on $\mathcal U$ is a zero at the release position of a late row. The probability of no such errors is the product of $1-p_i$ over those rows. The product is positive. By hard-coding the release times of finitely many late rows, we can leave total late weight less than any prescribed $\varepsilon>0$. The union bound then gives (4). The finite corrections are existential choices, and no uniform rate of convergence for \eqref{eq:late} is used. Condition (4) immediately gives (1).
+
+Finally $S\LT W$ allows a direct inverse on $\mathcal U$ by waiting for the finite releases exactly on rows outside $S$. Conversely, if a randomized program succeeds almost surely, its prediction of the first indicator on row $i$ has probability $p_i$ of being one when $i\notin S$ and probability zero when $i\in S$. The probabilities of observing each of the two answers are lower semicomputable in $W$. Wait for the first probability to exceed $p_i/2$ or the second to exceed $1-p_i/2$, respectively. Exactly one search terminates, deciding $S$.
+\end{proof}
+
+\section{Coding a relative prefix-free machine}\label{sec:machine}
+
+Fix an optimal universal prefix-free oracle machine $U$. We may and do give it an interpreter with a computable translation of programs independent of the oracle. In particular, for each $k$ there is a computably specified program that outputs the $k$th bit of its oracle. Write $K^A(\sigma)$ for the length of a shortest $U^A$ program for a binary string $\sigma$. Use a fixed effective coding when the output is a natural number. We use the equivalence
+\begin{equation}\label{eq:lk}
+ A\LR W\quad\Longleftrightarrow\quad A\LK W
+ \quad\Longleftrightarrow\quad
+ \forall \sigma\quad K^W(\sigma)\le K^A(\sigma)+O(1)
+\end{equation}
+from \cite[Corollary~2.7]{khs}, with one additive constant for all strings. We also use the relativized Kraft--Chaitin theorem \cite[Theorem~2.2]{khs}. An oracle-enumerable family of requests $(n,\sigma)$ of finite total weight $\sum 2^{-n}$ gives descriptions of each requested output at the stated length plus one common constant. Indeed a common shift can first reduce the sum to at most one. The finite-weight form does not require an effective upper estimate for that sum.
+
+\subsection{The release schedule}
+
+Let $A_s$ be a computable increasing sequence of finite sets with union $A$. Index rows by $(p,s)$ for $p\in\bits$ and $s\in\omega$, using a computable bijection with indices $i\ge s$. Give row $i=(p,s)$ the parameters
+\[
+ r_i=b+|p|,\qquad p_i=2^{-r_i}.
+\]
+A transcript records the halting run of $U^{A_s}(p)$, including the actual oracle queries and replies. At stage $s$, check whether that computation halts in at most $s$ steps and whether this is the first stage giving this very transcript within the respective stage bound. If either check fails, set $t_i=s$. Otherwise release the row at the first subsequent stage at which some answer in the transcript changes. If no answer changes, $t_i=\infty$. These are computable bounded checks for any given row and stage. A stage here can be implemented as a uniform finite simulation for the row in question, without having to print an infinite list of immediate rejections.
+
+\begin{lemma}\label{lem:pending}
+The schedule has the following properties.
+\begin{enumerate}
+\item The unreleased rows correspond one-to-one to the halting programs of $U^A$, preserving the recorded outputs. In particular $\wt(S)\le2^{-b}$ and $S\ET A$.
+\item At every stage $n$ the weight of the rows already indexed below $n$ and still pending is bounded by the same constant,
+\begin{equation}\label{eq:pending}
+ \sum_{\substack{i<n\\t_i\ge n}} p_i\le 2^{-b}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A surviving transcript agrees with $A$ on every queried bit. Each true halting transcript occurs once all its finitely many queries have stabilized and the time bound suffices. Its first occurrence is permanent since the approximations to $A$ are increasing. Any distinct earlier halting transcript for that program must eventually be released. Thus the sum over $S$ is $2^{-b}$ times the halting probability of $U^A$.
+
+The oracle $A$ can decide survival by testing the finite transcript against the final answers, after checking its first occurrence. Conversely use $S$ to find the surviving row of the program that reads $A(k)$, by searching over $s$. The output recorded in that row gives $A(k)$.
+
+For $n>0$, every row in \eqref{eq:pending} has $s<n$ and a transcript still valid for $A_{n-1}$. There is at most one such transcript per program, by determinism and the first-occurrence rule. The programs form a subset of the prefix-free domain of $U^{A_{n-1}}$. This proves \eqref{eq:pending} by Kraft's inequality. At $n=0$ the sum is empty.
+\end{proof}
+
+\subsection{The oracle spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{th:spectrum}]
+Apply Lemma~\ref{lem:product} and Corollary~\ref{cor:preserve} to this schedule. The domain bound follows from
+\[
+ \prod_{i\in S}(1-p_i)\ge 1-\wt(S)\ge 1-2^{-b}.
+\]
+The assertion for success one follows from $S\ET A$ and Theorem~\ref{th:deadline}. It remains to characterize the oracles enumerating a finite-weight cover of $S$.
+
+Suppose $C\supseteq S$ is such a $W$-enumerable cover. For each $i=(p,s)$ enumerated into $C$, issue one request of length $r_i$ for the output of the transcript at stage $s$ if the finite first-occurrence test passed. The sum of the weights is at most $\wt(C)$. Every true halting computation is represented. By Kraft--Chaitin,
+\[
+ K^W(\sigma)\le K^A(\sigma)+b+O(1).
+\]
+Equation~\eqref{eq:lk} gives $A\LR W$.
+
+Conversely, $S$ is $A$-decidable with finite weight. Request a description of $i$ of length $r_i$ for each $i\in S$ relative to $A$. If $A\LR W$, there is a fixed $d$ with $K^W(i)\le r_i+d$ for all $i\in S$. Therefore
+\[
+ C=\{i:K^W(i)\le r_i+d\}
+\]
+is a $W$-enumerable cover and
+\[
+ \wt(C)\le 2^d\sum_i2^{-K^W(i)}\le 2^d.
+\]
+Theorem~\ref{th:deadline} finishes the proof.
+\end{proof}
+
+There is a distinction even at the top end of this spectrum. The inverse on the \emph{whole} of Cantor space is discontinuous. Take any unreleased row and an output with that row constantly zero. Its first reconstructed label is $1$. Output rows having one nonzero label $2$ arbitrarily far out converge to the all-zero row but have first reconstructed label $2$. The alphabet has at least four symbols. Thus no fixed oracle computes the inverse everywhere. The program with success one above is defined on a conull set.
+
+\section{The LR-degree of the inverse}\label{sec:low}
+
+There are two ways to use a release time. It can reveal the first indicator, as in Section~\ref{sec:late}. It can also invalidate a tentative computation that relied on that indicator being zero. Estimate \eqref{eq:pending} bounds the probability of the latter event even when the tentative computation is selected adaptively.
+
+We work with a single map or a computable sequence of maps in a product array. In the latter case use the same pairing for the outer index $k$ and for the inner coordinates. The release time of an inner row remains $t_{k,i}$, and every bit of its tested symbol has global position at least $t_{k,i}$. Index row indicators by $j=\langle k,i\rangle$ and write $t_j,p_j$ for the corresponding times and probabilities. For a single map keep the original indices. Suppose
+\begin{equation}\label{eq:budget}
+ \sum_{j<n,\ t_j\ge n}p_j\le\eta<1
+ \qquad(n\in\omega).
+\end{equation}
+For a product of schedules of Section~\ref{sec:machine} we may use $\eta=\sum_k 2^{-b_k}$ whenever this sum is less than one, since $j<n$ implies $i<n$.
+
+For an output $Y$ define the set
+\[
+ B(Y)=\{j:t_j<\infty\text{ and the symbol at }t_j
+                  \text{ in output row }j\text{ is zero}\}.
+\]
+It is computably enumerable relative to $Y$. For $Y\in\mathcal U$ the pointwise inverse $G$ of the product satisfies
+\begin{equation}\label{eq:equiv}
+ G(Y)\ET Y\oplus B(Y).
+\end{equation}
+Indeed $B(Y)$ gives the initial indicators and \eqref{eq:recovery} gives the rest. Conversely the input computes its output and reveals $B(Y)$ in the initial indicators. Here $\mathcal U$ requires infinitely many nonzero symbols on every inner row of the array.
+
+\begin{theorem}\label{th:renew}
+Under \eqref{eq:budget}, for every $Y\in\ML$,
+\[
+ Y\oplus B(Y)\ER Y.
+\]
+In particular $G(Y)\ER Y$ for each such $Y$.
+\end{theorem}
+
+\begin{proof}
+Use $Y$ as an oracle to issue descriptions simulating the prefix-free machine $U^{Y\oplus B(Y)}$. At stage $n$ use the approximation
+\[
+ B_n(Y)=\{j:t_j<n\text{ and the output symbol at }t_j
+                                  \text{ on row }j\text{ is zero}\}.
+\]
+Membership in this set for a specified index is decidable in $Y$ by the stage bound. Restrict attention at stage $n$ to programs of length at most $n$, to $n$ steps, and to queries of index strictly below $n$ in each of the two oracles. All queries to $Y$ made \emph{by the simulated program} respect this bound. Determining $B_n$ can require reading entire earlier release blocks, a point accounted for below.
+
+For each program $p$, keep at most one current halting transcript. If an answer previously used has changed, cancel its current status. Whenever there is no current transcript and a bounded simulation halts, retain that transcript and issue a request of length $|p|$ for its output. The request remains in the enumeration even if its transcript is later cancelled. A request survives when its transcript is never cancelled.
+
+Let $\mathcal F_n$ reveal the bits of $Y$ at positions below $n$ and all blocks at release positions $t_j<n$. This is an increasing family of information sets. It is harmless that there may be infinitely many old blocks, since the rows and releases are fixed independently of $Y$. Everything about requests issued through stage $n$ is determined by $\mathcal F_n$.
+
+Consider a request newly issued at $n$. A future cancellation requires that some queried $j<n$ still pending at $n$ later enter $B(Y)$. If its release is finite, every bit of its test block has position at least $n$. The block is disjoint from all earlier release blocks. Its conditional probability of being zero is $p_j$. An infinite release contributes no risk. By the union bound and \eqref{eq:budget}, conditional on $\mathcal F_n$ the probability that this particular request survives is at least $1-\eta$.
+
+Write $L(Y)$ for the sum of the weights of all requests, including cancelled ones, and $L_*(Y)$ for the sum for the surviving requests. Taking expectations of the individual weighted indicators and summing gives
+\[
+ (1-\eta)\E L\ \le\ \E L_*\ \le\ 1.
+\]
+For the second inequality each surviving program is a genuine halting program relative to $Y\oplus B(Y)$ and survives at most once. Its weight is counted under a prefix-free domain. Conversely every genuine halting computation eventually has a surviving transcript. Its finitely many true queries stabilize, and any current conflicting transcript must lose at least one of its recorded answers.
+
+The function $L$ is lower semicomputable as a function of $Y$. For a rational upper bound $\eta<1$ in \eqref{eq:budget}, the sets
+\[
+ \{Y:L(Y)>2^m/(1-\eta)\}
+\]
+form a Martin-Löf test by Markov's inequality. One may increase $\eta$ to a rational below one if necessary. Hence $L(Y)<\infty$ for every random $Y$. Relative Kraft--Chaitin applied separately at such a $Y$ yields
+\[
+ K^Y(\sigma)\le K^{Y\oplus B(Y)}(\sigma)+O(1)
+\]
+for every string. Apply \eqref{eq:lk} and the trivial reverse comparison. Finally $\mathcal U$ contains every Martin-Löf random, since an eventually zero row is an effectively null constraint for each fixed row and starting position. Equation~\eqref{eq:equiv} gives the last conclusion.
+\end{proof}
+
+This comparison concerns prefix-free complexity \emph{relative to the two reals as oracles}. It makes no assertion of a bounded difference between the unrelativized complexities of their own initial segments, the separate question in \cite[Problem~1.4(2)]{tian}.
+
+\section{Random representatives and joins}\label{sec:join}
+
+From now on take $A=\hp$ and abbreviate $F_{\hp,b}$ to $F_b$, its inverse to $G_b$, and its domain to $D_b$. We collect the effective measure facts needed to apply the construction pointwise.
+
+\begin{lemma}\label{lem:prandom}
+The following assertions hold.
+\begin{enumerate}
+\item $G_b$ takes every $2$-random to a $2$-random. On $\mathcal U$ it is computed by a partial $\hp$-computable program.
+\item If $Y\oplus R$ is $2$-random, then $G_b(Y)\not\LT Y\oplus R$. In particular $Y\ST G_b(Y)$ for every $2$-random $Y$.
+\item The first assertion holds also for computable products with $\sum_k 2^{-b_k}<1$, with identity maps allowed on a computable set of indices. The corresponding forward products preserve $2$-randomness on their domains.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The set of unreleased rows is uniformly decidable in $\hp$. Thus the inverse algorithm of Theorem~\ref{th:deadline} works on $\mathcal U$ with this oracle. By \eqref{eq:mass} the law of $G_b(Y)$ for fair $Y$ is the normalized restriction of $\la$ to $D_b$. To see this directly, if $X$ has the normalized restriction as its law, $F_b(X)$ is fair and $G_b(F_b(X))=X$. The inverse is Borel by the explicit list rule, including the test for a finite list. Consequently its law is bounded above by $\la/(1-2^{-b})$. The partial program agrees with this inverse on a conull set. Preimages of a relative open test under finite outputs of this program are therefore $\hp$-effectively open sets with at most this constant factor increase in measure. Shifting the test indices proves (1).
+
+For any fixed unrelativized partial functional $\Psi$, the event
+\[
+ \{(Y,R):F_b(\Psi(Y,R))=Y\}
+\]
+with infinite outputs required is effectively $\Pi^0_2$. To express this, require every length of correct output in the composition and every length of output from $\Psi$ itself. Its measure is zero by Theorem~\ref{th:spectrum}. A $2$-random avoids each null effective $\Pi^0_2$ class. Indeed the measures in a decreasing sequence of effectively open approximants are uniformly computable in $\hp$, so a subsequence with the required test bounds can be found in that oracle. This proves the first claim in (2). The same argument with a deterministic functional on $Y$ alone proves the second, since the forward reduction is available.
+
+For the product, the inverse law is the product of the conditional row laws, bounded on cylinders by the common factor
+\[
+ \prod_k(1-2^{-b_k})^{-1}\le
+ \left(1-\sum_k2^{-b_k}\right)^{-1}.
+\]
+The bound extends to open sets, and one finite shift of a relative test suffices. The product inverse is uniformly partial $\hp$-computable on the conull set of infinite lists. Forward prefix bounds multiply on the finitely many outer coordinates represented in a prefix, by Lemma~\ref{lem:product}. The same pullback as in Corollary~\ref{cor:preserve} applies.
+\end{proof}
+
+We recall two standard facts. By the generalized lowness theorem of Sacks and Stillwell \cite[Corollary~3.12]{nst}, for every $2$-random $Y$,
+\begin{equation}\label{eq:gl}
+ Y'\ET Y\oplus\hp.
+\end{equation}
+Also a computable permutation of bit positions preserves relative randomness. In particular an array of random bits here can be regrouped as one row joined to the remaining array. Projections onto computably chosen infinite subsequences preserve relative randomness by pulling back tests.
+
+\subsection{Placing a given real at a given element}
+
+Fix a $2$-random real $X$ and a computable $S_0\subseteq\omega$. We construct a family of reals $Z_P$ indexed by \emph{all computable sets} $P\subseteq\omega$ such that $Z_{S_0}=X$ and
+\begin{equation}\label{eq:order}
+ Z_P\LT Z_Q\ \Longleftrightarrow\ P\subseteq Q,
+ \qquad Z_{P\cup Q}\ET Z_P\oplus Z_Q.
+\end{equation}
+
+View $X$ as an array $(X_k)$ and put $b(m,k)=m+k+3$. The class
+\[
+ \mathcal D_m=\{X:\forall k\quad X_k\in D_{b(m,k)}\}
+\]
+is uniformly effectively $\Pi^0_2$ and has measure at least $1-2^{-m-2}$. Some $\mathcal D_m$ contains the given $X$. For clarity, the complements are uniformly effectively $\Sigma^0_2$. Express each as a countable union of effectively closed sets. With $\hp$ one can cover the $j$th closed set by a clopen superset of excess measure less than $2^{-m-j-3}$ by computing its measure and taking a sufficiently late clopen approximation. The union of these supersets covers the complement with measure at most $2^{-m-1}$, giving the desired test.
+
+Fix such an $m$ and write $F_k^*=F_{b(m,k)}$, $G_k^*=G_{b(m,k)}$. Define
+\[
+ Y_k=\begin{cases}F_k^*(X_k),&k\in S_0,\\ X_k,&k\notin S_0,\end{cases}
+ \qquad
+ (Z_P)_k=\begin{cases}G_k^*(Y_k),&k\in P,\\ Y_k,&k\notin P.\end{cases}
+\]
+By Lemma~\ref{lem:prandom}, $Y$ and all $Z_P$ are $2$-random. Each $Z_P$ computes $Y$ and is computable from $Y\oplus\hp$. All their jumps are equivalent by \eqref{eq:gl}. Theorem~\ref{th:renew}, applied to the product with all rows inverted, shows $Z_\omega\ER Y$. Since
+\[
+ Y\LT Z_P\LT Z_\omega,
+\]
+all $Z_P$ have the same LR-degree by monotonicity. We have $Z_{S_0}=X$ exactly.
+
+If $P\subseteq Q$, recover $Z_P$ by applying the forward maps on $Q\setminus P$. Conversely, take $k\in P\setminus Q$. The real $Z_Q$ consists, up to computable rearrangement, of $Y_k$ joined with the complementary array $R$. Since this join is $2$-random, Lemma~\ref{lem:prandom}(2) gives $G_k^*(Y_k)\not\LT Z_Q$. But $Z_P$ computes this real. This proves the order equivalence. For the join, select the inverted row from either array whenever available, using the two computable index sets. This recovers $Z_{P\cup Q}$. The reverse comparison follows from the inclusions.
+
+\subsection{Representing the semilattice by computable sets}
+
+\begin{proof}[Proof of Theorem~\ref{th:embed}]
+Let $\mathcal H$ be the space of maps $h:L\to\{0,1\}$ satisfying
+\[
+ h(c\vee d)=\max(h(c),h(d)).
+\]
+It is a nonempty closed subspace of the countable product $\{0,1\}^L$. If $c\not\le d$, the map that vanishes exactly on $\{u:u\le d\}$ belongs to $\mathcal H$ and separates $c$ from $d$ in that order.
+
+Choose a continuous surjection $\pi:\Ca\to\mathcal H$. For example, view $\mathcal H$ as the branches through a pruned binary tree, padding a finite index set if necessary. Follow the next input bit when there are two successors and take the forced successor otherwise. Fix a uniformly computable dense sequence $(u_n)$ in Cantor space, such as an enumeration of the eventually zero sequences. Assign to $c$ the set
+\[
+ P_c=\{n:\pi(u_n)(c)=1\}.
+\]
+For each fixed $c$ the preimage of this condition is clopen and hence a finite union of cylinders. Thus $P_c$ is computable, even though an arbitrary presentation of $L$ supplies no uniform list of programs. Density and separation show $P_c\subseteq P_d$ exactly when $c\le d$, and $P_{c\vee d}=P_c\cup P_d$.
+
+Use \eqref{eq:order} with $S_0=P_a$ and take $X_c=Z_{P_c}$. Each required reduction uses programs for only finitely many of these sets. This proves the theorem without an effectiveness assumption on $L$.
+\end{proof}
+
+\section{Ideals generated by random chains}\label{sec:ideals}
+
+A separate feature of the inverse is that its iterates preserve null sets under preimage. It therefore supplies a chain even inside an arbitrarily prescribed conull class. We first isolate the obstruction to a column presentation.
+
+\begin{lemma}\label{lem:obstruction}
+Suppose $(X_n)$ is increasing in the Turing degrees, each $X_n$ is $2$-random, and $X_n'\ET X_0'$ for all $n$. Then for each $j$ the ideal generated by the sequence contains no real random relative to $X_j$.
+\end{lemma}
+\begin{proof}
+Suppose $R$ belongs to the ideal and is random relative to $X_j$. By van Lambalgen's theorem \cite{vl}, $X_j\oplus R$ is Martin-Löf random. For some $n\ge j$ it is computable from $X_n$. By the downward randomness theorem of Miller and Yu \cite[Theorem~4.3]{my}, a Martin-Löf random real computable from a $2$-random is itself $2$-random. Thus $X_j\oplus R$ is $2$-random. Apply van Lambalgen's theorem relative to $\hp$ \cite[Theorem~10.3]{bhk} to conclude that $R$ is random relative to $X_j\oplus\hp$.
+
+But $R\LT X_n\LT X_n'\ET X_j'\ET X_j\oplus\hp$ by \eqref{eq:gl}. A real computable in an oracle fails the test formed by its own prefixes relative to that oracle. This is a contradiction.
+\end{proof}
+
+For reference, the downward implication used here has a short direct proof. If a partial functional $\Phi$ produces a random $H$ from a $2$-random $Z$, set
+\[
+ \rho(\tau)=\la\{U:\Phi(U)\text{ has already produced the prefix }\tau
+                            \text{ at some finite stage}\}.
+\]
+This is a uniformly lower semicomputable semimeasure. The strings with $\rho(\tau)>2^d2^{-|\tau|}$ generate an effectively open set of measure at most $2^{-d}$ by prefix minimality. Hence for some $d$ every prefix of $H$ satisfies the reverse weak inequality. In any $\hp$-effective open test for $H$, keep only the enumerated strings satisfying that weak inequality, which is decidable in $\hp$. Pull back the surviving cylinders under finite output computations of $\Phi$. Prefix minimality gives a factor at most $2^d$ in measure. If the test captured $H$, shifting it would give a relative test capturing $Z$.
+
+\begin{proof}[Proof of Theorem~\ref{th:chain}]
+Fix $b\ge2$ and use the Borel inverse $G=G_b$ on all of Cantor space. Its output law is bounded by $(1-2^{-b})^{-1}\la$. For a given conull set $E$, choose a conull Borel subset $E_0\subseteq E$. Then
+\[
+ \ML^{\hp}\cap\bigcap_{n\in\omega}(G^n)^{-1}(E_0)
+\]
+has measure one. Choose $X_0$ there and put $X_n=G^n(X_0)$. Lemma~\ref{lem:prandom} gives $2$-randomness and $X_n\ST X_{n+1}$. Theorem~\ref{th:renew} gives a common LR-degree. Since $X_{n+1}\LT X_n\oplus\hp$, equation~\eqref{eq:gl} gives a common jump.
+
+Apply Lemma~\ref{lem:obstruction}. If $[B]=[\alpha]$ for a Martin-Löf random $\alpha$, then $X_0$ is computable from a finite initial join of columns of $\alpha$. The next column belongs to $[\alpha]$ and is random relative to this finite join by van Lambalgen's theorem. It is therefore random relative to $X_0$, contrary to the lemma.
+\end{proof}
+
+Two quantifiers in this argument are useful. The conull class is specified before the chain is chosen, and a \emph{single} chain in it excludes every random column presentation. Even when no conull class is prescribed, the construction can start at any given $2$-random. The obstruction concerns equality of ideals. Asking for one real that merely computes all the generators discards the fresh relative randomness supplied by the successive columns.
+
+\section*{Acknowledgment}
+Zirun Nie asked for work on open problems in computability theory and, in particular, for a method that would answer related questions together. Astra, the GPT-6-family assistant in OpenAI Codex, developed the indicator construction, the analysis of inversion oracles, the relative description estimate and the semilattice argument, checked the sources, and wrote the paper and the finite verification program.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tian}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu and H. Zhang, \href{https://arxiv.org/abs/2608.26628v2}{Open problems in mathematical logic}, arXiv:2608.26628v2 (2026), \href{https://arxiv.org/pdf/2608.26628v2\#page=2}{Section~1}.
+\bibitem{bls}
+G. Barmpalias, A. E. M. Lewis and M. Soskova, \href{https://doi.org/10.2178/jsl/1208359060}{Randomness, lowness and degrees}, \emph{J. Symbolic Logic} 73 (2008), 559--577.
+\bibitem{bwz}
+G. Barmpalias, M. Wang and X. Zhang, \href{https://doi.org/10.1017/S0960129525100224}{Complexity of inversion of functions on the reals}, \emph{Math. Structures Comput. Sci.} 35 (2025), e26. Numbering from \href{https://arxiv.org/abs/2412.07592v3}{arXiv:2412.07592v3}.
+\bibitem{bz}
+G. Barmpalias and X. Zhang, \href{https://doi.org/10.1016/j.ic.2025.105327}{Computable one-way functions on the reals}, \emph{Inform. and Comput.} 306 (2025), 105327. Numbering from \href{https://arxiv.org/abs/2406.15817v3}{arXiv:2406.15817v3}.
+\bibitem{shuffle}
+G. Barmpalias and X. Zhang, \href{https://doi.org/10.1016/j.ic.2026.105426}{Collision-resistant hash-shuffles on the reals}, \emph{Inform. and Comput.} 309 (2026), 105426. Numbering from \href{https://arxiv.org/abs/2501.02604}{arXiv:2501.02604}.
+\bibitem{bhk}
+V. Brattka, M. Hendtlass and A. P. Kreuzer, \href{https://arxiv.org/pdf/1501.00433\#page=25}{On the uniform computational content of computability theory}, arXiv:1501.00433, Theorem~10.3.
+\bibitem{cgm}
+P. Cholak, N. Greenberg and J. S. Miller, \href{https://arxiv.org/abs/math/0506019v2}{Uniform almost everywhere domination}, arXiv:math/0506019v2 (2005).
+\bibitem{khs}
+B. Kjos-Hanssen, J. S. Miller and R. Solomon, \href{https://doi.org/10.1112/jlms/jdr072}{Lowness notions, measure and domination}, \emph{J. London Math. Soc.} 85 (2012), 869--888. Also \href{https://arxiv.org/abs/1408.2898}{arXiv:1408.2898}.
+\bibitem{levin}
+L. A. Levin, \href{https://arxiv.org/abs/2209.07497v15}{Zermelo-Fraenkel axioms, internal classes, external sets}, arXiv:2209.07497v15 (2024).
+\bibitem{my}
+J. S. Miller and L. Yu, \href{https://doi.org/10.1090/S0002-9947-08-04395-X}{On initial segment complexity and degrees of randomness}, \emph{Trans. Amer. Math. Soc.} 360 (2008), 3193--3210.
+\bibitem{nst}
+A. Nies, F. Stephan and S. A. Terwijn, \href{https://doi.org/10.2178/jsl/1120224726}{Randomness, relativization and Turing degrees}, \emph{J. Symbolic Logic} 70 (2005), 515--535.
+\bibitem{vl}
+M. van Lambalgen, \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/axiomatization-of-randomness/98F1B877892F4E1031AE02BC24AC4B26}{The axiomatization of randomness}, \emph{J. Symbolic Logic} 55 (1990), 1143--1167.
+\end{thebibliography}
+\end{document}
