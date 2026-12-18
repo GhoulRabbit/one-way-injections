@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -38,11 +34,18 @@
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\D}{\mathcal D}
 \hypersetup{pdftitle={One-way injections on Cantor space and the degrees of random reals},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries One-way injections on Cantor space\\ and the degrees of random reals\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 We construct a partial computable bijection from a set of fair-coin measure arbitrarily close to one onto Cantor space. It carries normalized input measure to fair-coin measure and preserves Martin-Löf randomness, yet every partial computable randomized inverse has success probability zero. For each computably enumerable set $A$ we obtain a map for which an oracle $W$ permits positive success exactly when $A\LR W$, and almost sure success exactly when $A\LT W$. Taking $A=\hp$ attains the general upper bound of Barmpalias and Zhang. The construction also embeds every countable join-semilattice into the Turing degrees of $2$-randoms with one LR-degree and one jump, with any designated element sent to any prescribed $2$-random degree. In every conull set there is a strictly increasing chain of $2$-randoms whose ideal has no presentation by the columns of a Martin-Löf random real.
