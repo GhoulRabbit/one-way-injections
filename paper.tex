@@ -45,10 +45,10 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries One-way injections on Cantor space\\ and the degrees of random reals\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 12 December 2026
+\vspace{3pt}Version 2.0, 21 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-We construct a partial computable bijection from a set of fair-coin measure arbitrarily close to one onto Cantor space. It carries normalized input measure to fair-coin measure and preserves Martin-Löf randomness, yet every partial computable randomized inverse has success probability zero. For each computably enumerable set $A$ we obtain a map for which an oracle $W$ permits positive success exactly when $A\LR W$, and almost sure success exactly when $A\LT W$. Taking $A=\hp$ attains the general upper bound of Barmpalias and Zhang. The construction also embeds every countable join-semilattice into the Turing degrees of $2$-randoms with one LR-degree and one jump, with any designated element sent to any prescribed $2$-random degree. In every conull set there is a strictly increasing chain of $2$-randoms whose ideal has no presentation by the columns of a Martin-Löf random real.
+We construct a partial computable bijection onto Cantor space with domain of measure arbitrarily close to one. Its normalized image law is fair, it preserves Martin-Löf randomness, and every partial computable randomized inverse has success zero. We characterize the oracles giving positive and almost sure success. A second construction changes rare letters with a linear probability of detection at quadratic cost in relative entropy. It embeds every countable join-semilattice into the Turing degrees of $2$-randoms through any prescribed $2$-random, with a common jump, a common LR-degree and a single computably enumerable $K$-trivial supplement. The conditional complexities between equal-length prefixes in either direction can grow more slowly than any order specified in advance. We determine three initial segment orders on one such family. We also realize every countable distributive lattice simultaneously in the full $rK$-, $K$- and plain complexity degrees, with $2$-random representatives in one prescribed truth-table degree of a $2$-random.
 
 \section{Inversion and relative randomness}
 
@@ -107,6 +107,31 @@ Every conull subset of $\Ca$ contains a strictly increasing chain $B$ of $2$-ran
 
 This answers the injectivity question and the ideal questions of the Tianyuan list \cite[pp.~1--3]{tian}. Problem~1.5 and Problem~1.4(1) have affirmative answers. Problems~1.1(2) and~1.2 have negative answers, and Problem~1.3 has an affirmative answer. In Problem~1.2 one may already take the target conull set to be $\ML$. Our no-relative-random assertion quantifies over the \emph{generators} of the chain. If that quantifier in Problem~1.4(3) is read as ranging over the entire ideal, the ideal contains a computable real and the assertion for that real fails. The distinction is substantive.
 
+\subsection{How close can the initial segments be?}
+
+Take $Y\ST Z$ as in Theorem~\ref{th:embed}. Prefixes of $Y$ are computable from $Z$, but the procedure may look arbitrarily far past the corresponding prefix of $Z$. Can a constant number of extra bits repair this loss, in either direction? If $K$ denotes prefix-free complexity, the numerical question of \cite[Problem~1.4(2)]{tian} asks for $2$-randoms with
+\[
+ \big|K(Z\up n)-K(Y\up n)\big|=O(1).
+\]
+The stronger conditional question asks how many bits one needs to produce a prefix when given the other prefix of the same length.
+Call a total computable nondecreasing unbounded function $h:\omega\to\omega$ an order. Write $Y\le_{rK} Z$ if $K(Y\up n\mid Z\up n)$ is bounded. A set $C$ is $K$-trivial if $K(C\up n)\le K(n)+O(1)$ for all $n$.
+
+\begin{theorem}\label{th:claim}
+There is a computably enumerable $K$-trivial set $C$ with the following property. For every order $h$ there are $2$-randoms $Y\ST Z$ with $Y\le_{rK}Z$ and $Z\LT Y\oplus C$ such that
+\[
+ K(Z\up n\mid Y\up n)=o(h(n)),\qquad
+ \sup_n K(Z\up n\mid Y\up n)=\infty .
+\]
+Either member of the pair may be prescribed in advance. One can additionally require the numerical differences of both prefix-free and plain complexities, in the direction of greater complexity for $Z$, to be unbounded.
+\end{theorem}
+
+This follows from Theorem~\ref{th:orders} below by taking the index sets $\varnothing$ and $\{0\}$. The upper estimate also bounds the numerical gap up to a constant. Bounded reverse conditional complexity would imply $Z\LT Y$ by Downey, Hirschfeldt and LaForte \cite{dhl}. Thus in the conditional question there is an exact distinction between constant advice and every computable unbounded allowance. The numerical question with a constant gap remains open here.
+
+
+To see the difficulty, imagine changing a single letter in a prefix. A forward procedure may know its location, yet in the reverse direction the new letter could occur in a thousand positions. One must control simultaneously the cost of identifying the location, the bias introduced by the change and the time at which a possible inverse has to declare its answer. In Section~\ref{sec:slow} a single real coordinate keeps the information needed to undo every change. A priority rule leaves at most one outstanding change at a cut. The predictions which force a loss in Turing degree accumulate at first order in a small parameter, while the change of measure costs only second order.
+
+Section~\ref{sec:bundle} places all the degrees of the new construction below $U\oplus C$ for any prescribed $2$-random $U$. The same $C$ works for all orders, and it gives a positive-success inverse for a different one-way injection (Corollary~\ref{cor:small}). Section~\ref{sec:marks} uses protected positions to specify which of the comparisons are strict. Theorem~\ref{th:lattice} gives the lattice result inside a single truth-table degree. In Section~\ref{sec:idealdiff} we characterize the finite-difference patterns available when representing a semilattice by computable sets.
+
 \subsection{Earlier work}
 
 Barmpalias and Zhang constructed total computable one-way surjections and showed why totality rules out injectivity \cite[Theorems~3.4 and~3.6, Corollary~3.10]{bz}. Barmpalias, Wang and Zhang constructed a partial computable injection hard to invert on the input side \cite[Theorem~4.2]{bwz}. A positive domain alone leaves open whether the image has positive measure. Our row operation keeps the output exactly fair and controls the probability of every output prefix, even from computations that may later stop.
@@ -114,6 +139,8 @@ Barmpalias and Zhang constructed total computable one-way surjections and showed
 Barmpalias and Zhang proved that almost everywhere dominating oracles suffice for probabilistic inversion of partial computable randomness-preserving injections of positive domain measure \cite[Theorem~5.3]{shuffle}. Theorem~\ref{th:spectrum} makes this upper bound necessary for one fixed example. The coding of prefix-free computations is related to the independent events in the proof of the equivalence of LR- and LK-reducibility by Kjos-Hanssen, Miller and Solomon \cite[Theorem~2.6 and Corollary~2.7]{khs}. Our converse starts from an arbitrary partial randomized computation. It extracts a summable bound on the rows for which a prediction had to be made prematurely.
 
 Barmpalias, Lewis and Soskova showed that every LR-degree contains infinite chains and antichains of Turing degrees and has no maximal Turing degree \cite[Theorem~5.4]{bls}. Theorem~\ref{th:embed} retains $2$-random representatives throughout, prescribes a given one, and preserves joins. The main extra ingredient is an estimate for the total weight of descriptions that have to be issued again when a delayed zero appears.
+
+Liu \cite[Theorem~1.4]{liu} obtains a strict increase of both prefix-free and plain initial segment complexity within a truth-table degree of a random real. We use his finite permutation to decide the direction of a strict comparison. The source of the strict \emph{Turing} comparison is the separate prediction argument. Barmpalias and Liu \cite{rkl} study the existence of a Martin-Löf random $rK$-upper bound for a given real. Here both sides are random, and we prescribe the relation between the two Turing degrees.
 
 \section{Moving one indicator}
 
@@ -395,7 +422,7 @@ form a Martin-Löf test by Markov's inequality. One may increase $\eta$ to a rat
 for every string. Apply \eqref{eq:lk} and the trivial reverse comparison. Finally $\mathcal U$ contains every Martin-Löf random, since an eventually zero row is an effectively null constraint for each fixed row and starting position. Equation~\eqref{eq:equiv} gives the last conclusion.
 \end{proof}
 
-This comparison concerns prefix-free complexity \emph{relative to the two reals as oracles}. It makes no assertion of a bounded difference between the unrelativized complexities of their own initial segments, the separate question in \cite[Problem~1.4(2)]{tian}.
+Theorem~\ref{th:renew} concerns prefix-free complexity \emph{relative to the two reals as oracles}. It makes no assertion of a bounded difference between the unrelativized complexities of their own initial segments, the separate question in \cite[Problem~1.4(2)]{tian}.
 
 \section{Random representatives and joins}\label{sec:join}
 
@@ -510,8 +537,426 @@ Apply Lemma~\ref{lem:obstruction}. If $[B]=[\alpha]$ for a Martin-Löf random $\
 
 Two quantifiers in this argument are useful. The conull class is specified before the chain is chosen, and a \emph{single} chain in it excludes every random column presentation. Even when no conull class is prescribed, the construction can start at any given $2$-random. The obstruction concerns equality of ideals. Asking for one real that merely computes all the generators discards the fresh relative randomness supplied by the successive columns.
 
+\section{Initial segment complexity}\label{sec:slow}
+
+For a real $U$ write $K_n(U)=K(U\upharpoonright n)$, where $K$ denotes prefix-free complexity for a fixed optimal machine. Subscripts always specify lengths, and no oracle occurs in $K_n$. Define $U\le_{rK}V$ by
+\[
+ \sup_n K(U\upharpoonright n\mid V\upharpoonright n)<\infty.
+\]
+This is the conditional comparison of Downey, Hirschfeldt and LaForte \cite{dhl}. It implies both Turing reducibility and $K_n(U)\le K_n(V)+O(1)$. For the latter, append the conditional program to a shortest prefix-free description. For the former, the bounded descriptions enumerate, in $V$, a bounded number of possibilities for each prefix of $U$. Keep only candidates all of whose prefixes have also appeared. The resulting c.e.\ tree has bounded width, hence finitely many infinite paths. Isolate $U$ by a finite prefix, and let $j$ be the limsup of the widths above it. To compute $U\upharpoonright m$, search beyond the last width greater than $j$, built into the program, for $j$ nodes of one length at least $m$ agreeing up to $m$. They include the true node. The search terminates since all sufficiently long nodes above the isolating prefix agree up to $m$ by finite branching.
+
+For conditional complexity use a fixed optimal conditional prefix-free machine. All constants in a comparison of two reals may depend on the pair and on the programs for any fixed parameters. The logarithm $\log$ is natural unless a base is specified.
+
+\begin{theorem}\label{th:near}
+For each order $h$ there is a computably enumerable $K$-trivial set $C$ and a positive-measure set of $2$-randoms $Z$ admitting $2$-randoms $Y$ with
+\[
+  Y\ST Z\LT Y\oplus C,\qquad
+ -O(1)\le K_n(Z)-K_n(Y)\le h(n)+O(1).
+\]
+The same partial computable map takes $Z$ to $Y$ throughout the set. Both reals can be required to lie in any prescribed conull class. In fact $Y\le_{rK} Z$ and
+\[
+ \sup_n K(Z\upharpoonright n\mid Y\upharpoonright n)=\infty,\qquad
+ K(Z\upharpoonright n\mid Y\upharpoonright n)\le h(n)+O(1).
+\]
+\end{theorem}
+
+The unbounded conditional error is sharp in the sense that a bounded one would give $Z\LT Y$. For the numerical difference $K_n(Z)-K_n(Y)$, the corresponding bounded-error question \cite[Problem~1.4(2)]{tian} remains open here. The direction $Y\le_{rK}Z$ is compatible with a strict decrease of Turing degree. We shall see why the cost of locating one letter in the other direction may be made arbitrarily small relative to any order.
+
+We use one track for letters and one as the binary expansion of a number $u\in [0,1)$, called the carrier. Put the carrier bits in even positions and the letter track in odd positions, numbering from zero. Unused bits stay fixed. Dyadic endpoints and exact hits of the finitely many rational cuts at any finite stage can be omitted, a null exception. At a cut in the two tracks we always count \emph{physical} bits, in the original interleaved order.
+
+\subsection{A rare change and its price}
+
+Take a uniform letter on $q=2^a$ symbols, write $p=1/q$, and distinguish $A=0$ and one letter $B\ne A$. For an integer $k\ge3$ set $\beta=2^{-k}$ and $\alpha=\beta/(1-\beta)$. Retain the first $L$ carrier bits and write $r$ for the remaining fractional part. On this letter and residual coordinate perform the following transformation.
+\[
+\begin{array}{c|c|c}
+\text{input}&\text{condition}&\text{output}\\ \hline
+(A,r)&r<\alpha &(B,r/(1+\alpha))\\
+(A,r)&r\ge\alpha &(A,(r-\alpha)/(1-\alpha))\\
+(B,r)&\text{all }r &(B,(r+\alpha)/(1+\alpha))\\
+(c,r),\ c\notin\{A,B\}&\text{all }r &(c,r)
+\end{array}
+\]
+This rearrangement is invertible. On output $B$ the old letter was $A$ exactly when the next $k$ carrier bits after $L$ are all zero. Indeed $\alpha/(1+\alpha)=\beta$. In particular it is possible to ask for a prediction of the old letter before those bits come into play.
+
+For independent uniform coordinates the output letter probabilities at $A,B$ are $p(1-\alpha),p(1+\alpha)$, and the carrier remains uniform and independent of the letter. The expected natural logarithm of the inverse Jacobian is
+\[
+ p\big((1-\alpha)\log(1-\alpha)+(1+\alpha)\log(1+\alpha)\big)
+ \le 2p\alpha^2,
+\]
+by $\log(1+x)\le x$. A change of letter, on the other hand, has probability $p\alpha$. We shall use enough trials to make the linear effect substantial while keeping the quadratic cost summable.
+
+\subsection{The schedule}
+
+Enumerate all pairs $(\Gamma_e,w_e)$ of a partial Turing functional and a finite binary string, with smaller indices taking precedence. The task at $e$ will ensure that a correct recovery of $Z$ by $\Gamma_e$ from $Y$ cannot have conditional fair measure above $0.999$ in $[w_e]$. Here and below the probability space for the prediction test is that of the suggested \emph{output} $Y$.
+
+The following integers and dyadic parameters can be fixed recursively in $e$. An epoch of task $e$ begins at initialization or a reset. Let $I_e$ be one plus the sum of the bounds on the numbers of actions of all smaller indices. Set
+\[
+ p_e=2^{-e-10},\qquad
+ N_e=128/(p_e\beta_e).
+\]
+Choose $\beta_e=2^{-k_e}$ small enough that $k_e\ge e+4$ and $I_eN_ep_e\alpha_e^2\le2^{-e-4}$, using the conventions above.
+Choose a positive reciprocal power of two $d_e$ with $I_eN_ed_e\le2^{-e-4}$. Our bound on the number of actions of task $e$ will be $2I_e(N_e+1/d_e+2)$.
+
+Proceed in finite stages. At each stage advance the computations being monitored and perform at most one action, always choosing the least eligible index among those seen thus far. Each action of a task resets all larger indices, abandoning their pending trials and resetting their counters. Abandoned or discarded trials act as the identity. Completed releases always stand, including those from epochs that end in a reset.
+
+An idle task with fewer than $N_e$ releases in this epoch can \emph{open} a trial. Reserve a fresh block of $e+10$ consecutive bits of the letter track starting at physical position $b>|w_e|$ such that $h(b)\ge e+1$. Read it as a letter in a fixed binary order. The location must also satisfy two rules below. A trial is pending from its opening until it is abandoned, discarded or released.
+
+A stage examines only finitely many tasks, say those of index at most the stage number. A finite witness, once obtained, persists until an action or reset. An open trial can take its second action once simulations of $\Gamma_e$ on the putative output have produced the entire putative input through the letter on a clopen set of conditional measure above $0.99$ in $[w_e]$. This is a finite witness. Among nonzero output letters choose $B$ so that conditional on this letter and $[w_e]$ the proportion missed is at most $0.01/(1-p_e)$. Such a letter exists by averaging. The second action either discards the trial under the cost rule below or \emph{releases} it, recording $B$ and a new carrier depth $L$ and increasing the counter.
+
+Here are the two rules on locations and cost.
+
+\begin{enumerate}
+\item Maintain a strictly increasing cursor on the physical positions, also advancing beyond the stage number. Open each block after this cursor, advancing past the block. For the $j$th release, counting from one, take the physical position of its first altered carrier bit beyond the cursor and every oracle position in the finite witness.
+Advance the cursor beyond the $k_e$ test bits and a further $2j+10$ carrier bits. In particular $L_{j+1}-L_j\ge k_e+2j+10$ when task $e$ makes release $j$.
+
+\item Enumerate the programs halting on the optimal prefix-free machine, giving each its Kraft weight. On opening, place $b$ beyond the length of every output seen so far and beyond the value of every integer described so far. Discard at the second action if the total weight of new programs since opening is greater than $d_e$. Otherwise release. Record the chosen $B$ in a c.e.\ table $C$, by putting the positions of the ones of its binary representation in $C$ at the physical letter positions. No ones are entered on unrecorded trials.
+\end{enumerate}
+
+Discards in a single epoch charge disjoint intervals of the enumeration and hence number at most $1/d_e$. In each epoch every opening but possibly the last is followed by a discard or release. Induction now proves the action and epoch bounds, and a continuously eligible task eventually acts. At most one trial of each task remains permanently pending.
+
+The finite simulations, including the choice of $B$ (break ties numerically), depend on no sampled real. This point will allow us to use the same test blocks for a whole space of outputs.
+
+The table $C$ is $K$-trivial. For each program describing an integer $n$ request a description of the current $C\upharpoonright n$ of the same length plus a fixed overhead, repeating the request at every change of that prefix. At a release of task $e$ all repeated requests before the overhead have total weight at most $d_e$. Thus the original unit budget and $\sum_e I_eN_ed_e$ suffice by Kraft--Chaitin.
+
+\subsection{The guarded map and its law}
+
+Perform the releases in order, modifying the carrier and the letter of the released trial by the rearrangement in the table, with one exception. If a smaller index has a pending letter $A$ at that release, leave everything fixed. The higher priority letters being tested are still unchanged. Call such a release disabled. The rule ensures that among the trials pending when the cursor passes a given cut, at most one letter $A$ can later change. Indeed, a pending trial at a smaller index either acts first, abandoning the other trial, or remains pending until the other trial acts. In the latter case its letter $A$ disables the other release.
+
+This describes a Borel map up to null sets, interpreting permanently pending trials as unchanged. Each finite prefix stabilizes. On the set $D$ on which no permanently pending letter is $A$, there is a direct partial computation. A nonzero letter is never changed. A partially visible block may be read to its end in this unbounded-use computation. At a zero letter wait for the fate of its trial.
+For a carrier bit, simulate the schedule until the cursor has passed its position. Use the finite piecewise rational maps to the required precision. These computations work except at the null boundaries. We have $\la(D)\ge1-\sum_e p_e>0$.
+
+We verify absolute continuity for the map without restricting to $D$. After a finite number $m$ of releases there is a bijection off null boundaries. Here densities and Jacobians refer to counting measure on the finite letter factors, normalized to mass one, times Lebesgue measure on the carrier. Each individual step fixes all its guard letters and is invertible conditional on them. The log density at the image is the sum of the logarithms of the inverse Jacobians encountered, taken as zero at disabled steps. To compute expectations, first condition on the original letter track. Before a release at depth $L$, the carrier has a density constant on each binary cell of depth $L$. This holds initially. In the update on a cell, conditioning on the input letter introduces at most one new cut in its image, at fraction $\beta$ of the cell. The depth rule proves the assertion inductively. Thus the residual variable is uniform even conditional on the original letters.
+
+The current original letter is uniform independently of the guard. The expectation at each step is therefore at most $2p_e\alpha_e^2$. Writing $f_m$ for the density after $m$ steps yields the common bound
+\[
+  \int f_m\log f_m\,d\la
+   \le 2\sum_e I_eN_ep_e\alpha_e^2<\infty.
+\]
+To see the implication for the limiting law, for $R>1$ bound the mass of a clopen set $V$ by $R\la(V)+(M+1)/\log R$, where $M$ is the displayed upper bound, using $t\log t\ge -1$ on $[0,1]$. Pass to the limit on clopen sets and exhaust any open set from inside by clopen sets. Covering null sets by open sets of arbitrarily small measure and then letting $R$ increase proves absolute continuity.
+
+Here is explicit decoding from $Y\oplus C$. Process the letters in order of opening. A nonzero table entry identifies a release, which can then be found by simulation. Its guard depends only on older original letters. If enabled with output $B$, read the test bits of the final carrier to distinguish $A$ from $B$. Later steps have preserved these bits. All other letters are immediate.
+
+Given the letters, one can undo the first $m$ updates on a sufficiently long prefix of the final carrier. For a physical cut beyond all their test bits and before any further update, its carrier cell lies on one side of every branch boundary when reached in reverse order, because undoing a later update preserves the earlier test bits. The diameter of its preimage is at most $2^m$ times its length. At cuts past the spacer following the $m$th update these diameters go to zero.
+There are infinitely many releases, as is also seen by including the functionals giving constant infinite outputs. This proves the Turing bound for the carrier away from dyadic endpoints. The decoding procedure also shows that the success events for a proposed computation of $Z$ from $Y$ may be treated as measurable subsets of output space, by requiring successful decoding and the forward identity there.
+
+\subsection{A prediction experiment}
+
+Suppose a single functional recovers $Z$ from $Y$ on a positive-measure set of inputs in $D$. By absolute continuity its success set in output space has positive fair measure. By the density theorem choose a cylinder on which that conditional measure exceeds $0.999$, and take the corresponding index $e$. Consider its final epoch, after the last action of any smaller index. On successful outputs from $D$ every guard in this epoch is open, since the older pending trials are permanent. Every trial obtains the required finite witness, and the bound on discards yields $N_e$ releases.
+
+Write $N,p,\beta$ for these parameters. In conditional fair measure on $[w_e]$, the number of chosen $B$'s observed has the binomial law with mean $Np$. This uses only that the blocks are disjoint and all trials and choices are fixed by simulations, independently of the sampled output. The chance of fewer than $3Np/4$ hits is at most $16/(Np)$. The expected number of hits outside the finite witnesses is at most $0.02Np$, so the probability of more than $Np/4$ such hits is at most $0.08$.
+
+On a hit inside its witness the functional has already predicted whether the source letter is $A$. That prediction and the decision to test it are determined before the $k_e$ fresh carrier bits. In release order the chance of reaching $j$ such tests with all of the first $j$ predictions correct is at most $(1-\beta)^j$. Indeed, partition according to the time of the next test and condition on the prefix immediately preceding its carrier bits.
+Taking $j=Np/2$, the conditional measure of success is at most
+\[
+ \frac{16}{Np}+0.08+e^{-64}<0.1,
+\]
+a contradiction. Taking the countable union over the functionals gives strictness for almost every input in $D$.
+
+\subsection{Paying once for a pending change}
+
+We next verify uniform control of the accumulated slope along almost every true path. For a release at index $e$ put
+\[
+ D_i=\alpha_e{\bf1}_{\{\text{enabled}\}}
+    \big({\bf1}_{\{\text{old letter } B\}}-
+          {\bf1}_{\{\text{old letter } A\}}\big),
+\]
+where $i$ labels the trial. Use zero for trials without a release. In opening order these are martingale differences in the input letters, since the schedule is fixed and the guard tests only older letters.
+Their squared norms sum to at most $2\sum_e I_eN_ep_e\alpha_e^2$, so the partial sums converge almost surely. At every stage the sum for released trials differs from that for opened trials by at most $\sum_e\alpha_e$, because each task has at most one pending trial.
+
+For example the two unchanged distinguished letters contribute $\log(1-\alpha_e)$ and $\log(1+\alpha_e)$ when enabled. With $|z|\le1/2$, integrating the derivative of $z-\log(1+z)$ gives $0\le z-\log(1+z)\le2z^2$. A changed letter contributes $\log(1+\alpha_e)$ in place of the term for $A$. Thus the log inverse slope of a step agrees with $D_i$ up to an error bounded by
+\[
+  2\alpha_e^2{\bf1}_{\{\text{old letter }A\text{ or }B\}}
+     +3\alpha_e{\bf1}_{\{\text{letter changes}\}} .
+\]
+The expected error per release is at most $7p_e\alpha_e^2$ by the uniform residual calculation. The sum of these expectations is finite. Consequently all products of inverse slopes starting from the first release lie between $1/H$ and $H$ for an integer $H$ depending on the path. We may build $H$ into a description procedure.
+
+Consider a physical prefix of length $n$ with $r$ carrier bits. Call a release complete for this cut if $L+k_e\le r$. Among releases for which $L<r$ at most one is incomplete. Its carrier action may be inverted on any given dyadic cell at depth $r$ by splitting at the single cut $\beta$ in the affected cell at depth $L$. The two possibilities give at most two inverse intervals, each lying in a single depth-$L$ cell. For an input cell the forward operation splits at $\alpha$ instead. On each branch the slope in either direction is at most two.
+
+For clarity about timing, stop the schedule as soon as the cursor has accounted for all $n$ positions, truncating a cursor move at the cut. If a move jumps over unused positions before a block or a carrier update, the positions in the gap are fixed. An opening counts once the first bit of its block is included. A release is accounted for once its first carrier bit is included. Updates starting later can change a visible letter but leave the visible carrier fixed. This convention allows us to read off the pending trials by a finite simulation. A block opened only in part comes last in this order.
+
+First list the possible outputs from an input prefix. Consider just the complete releases. For each choice of their output letters and one depth-$r$ carrier cell, its inverse compatible with the given input letters is empty or a single interval. Indeed, in reverse order the specified output letter and test bits choose the branch, and each inverse step leaves the earlier test bits unchanged. Incompatible choices are discarded. All these intervals, as the choices vary, have pairwise disjoint interiors. Retain only intervals of length at least $2^{-r}/H$ intersecting the given initial cell in positive length. At most $H+2$ survive, by counting those lying wholly in the cell and the two possible boundary intervals. For the actual one the inverse slope is constant on the whole output cell, hence its length passes the test. The original carrier is interior to the initial cell and to this interval off the excluded boundaries.
+
+The possible incomplete carrier step costs only a fixed further factor. Apply it on the surviving carrier cell, rounding the at most two resulting intervals out to depth-$r$ cells. Each has length at most $2\cdot2^{-r}$ and hence meets at most three cells in positive length. It remains to assign letters on the trials already opened at this cut whose releases have $L\ge r$. These trials were simultaneously pending just before the next possible change of the carrier. Of their $A$'s only the earliest can change, by the guard. Include the unchanged possibility immediately. For the earliest such $A$, simulate forward until a release gives its chosen $B$, and then also enumerate the changed possibility. For a partly visible final letter, a change similarly requires the visible prefix to consist of zeros, and the same simulation works. A wait that lasts forever suppresses only an alternative. These enumerations use neither the table nor any oracle. A constant-length index among the candidates describes $Y\upharpoonright n$ given $Z\upharpoonright n$, proving $Y\le_{rK} Z$.
+
+In the other direction the same outstanding change may be hidden at any of at most $h(n)$ positions. Guess which trial it is, allowing no change. The bound follows from $h(b)\ge e+1$, with at most one pending trial of each index. Guess also the branch of the possibly incomplete step. Reconstruct the remaining original letters in opening order from the guards and the retained test bits. For a partial letter guessed to change, its original visible bits are all zero. No partly read letter serves as guard for a release whose test bits have begun.
+
+With these choices fixed, undo the incomplete step on the applicable piece and undo the complete ones. At every earlier test the entire inverse interval lies on a single side of its boundary since the test bits were retained. For the true branch the final interval has length at most $H2^{-r}$. Discard longer intervals and round out to depth-$r$ cells. This gives at most $O_H(1+h(n))$ candidate prefixes and includes the original one.
+
+All interval endpoints in these finite searches are rational. The reverse list requires no knowledge of releases beyond the cut. The outstanding guess specifies a replacement by $A$, and every other outstanding letter is left fixed. With the condition giving $n$, a fixed-length index in this list costs at most $\lceil\log_2(1+h(n))\rceil+O(1)$ bits. This is also an upper bound for the difference of unconditional complexities, up to a constant. Bounded reverse conditional complexity would contradict strict Turing reducibility by the tree argument at the beginning of the section. Finally restrict to the conull set of inputs for which both input and output are $2$-random, lie in the prescribed conull class, and satisfy the estimates. Its intersection with $D$ has positive measure. This proves Theorem~\ref{th:near}.
+
+\section{A common supplement of minimal prefix complexity}\label{sec:bundle}
+
+The small error estimate can be made to hold throughout a countable partial order, with the same set $C$ in every reduction. The placement of a prescribed $2$-random in Theorem~\ref{th:embed} is also available. In this section we will need the estimates at individual random points.
+
+\begin{theorem}\label{th:bundle}
+There is a single computably enumerable $K$-trivial set $C$ with the following property for every order $h$. Let $L$ be any countable join-semilattice, let $a\in L$, and let $U$ be any $2$-random. There are $2$-randoms $X_c$, $c\in L$, such that $X_a=U$ and, for all $c,d\in L$,
+\begin{align*}
+ X_c\LT X_d&\quad\Longleftrightarrow\quad c\le d, &
+ X_{c\vee d}&\ET X_c\oplus X_d,\\
+ X_c\oplus C&\ET U\oplus C, &
+  K(X_c\upharpoonright n\mid X_d\upharpoonright n)&\le h(n)+O(1).
+\end{align*}
+All representatives have the same jump and the same LR-degree. For the semilattice of finite subsets of $\omega$ under union we can also require $X_c\le_{rK} X_d$ whenever $c\subseteq d$.
+\end{theorem}
+
+\begin{proof}
+Run countably many copies of the schedule. They are indexed by $(a_0,b,i)\in\omega^3$, where $a_0$ is a candidate program for $h$. Dovetail the separate schedules, pausing an individual schedule if a needed order computation does not return. Choose the table addresses only upon completion of an opening, after the order search. These addresses are separate from the physical positions. Use a common enumeration of descriptions at global stages. For a fixed correct $a_0$ and fixed $b$ we divide a real into columns $i$ by a computable pairing increasing in each variable. Each copy works in the local positions of its own column. Use the following adjustments.
+
+\begin{enumerate}
+\item Put $u=a_0+b+i$, replace $e+10$ in the letter width and the exponent of $1/p_e$ by $u+e+10$, and use
+\[
+ I_e N_e p_e\alpha_e^2,\quad I_e N_e d_e\ \le\ 2^{-u-e-10},\qquad k_e\ge u+e+5.
+\]
+Use a single table with disjoint computably assigned entries for the copies. If the first local letter position is $\ell$, require $h(\ell)\ge 2^{i+e+1}$. At each opening choose the fresh table addresses after the values of all integers described so far, in a common enumeration for all copies. The sum of all allowances $I_eN_e d_e$, even over all triples, including the incomplete simulations, is finite, so the proof of $K$-triviality applies.
+
+\item Test predictors on a pair $(Y,R)$, with $R$ an extra independent fair real. Use pairs of cylinders in the density argument and protect all queried positions of $Y$ in the witness as before. One may expose the entire extra real at the start of the prediction experiment. All estimates are unchanged.
+\end{enumerate}
+
+For the moment fix one copy. Denote its direct partial computation by $P$ and its decoding procedure by $Q$. The computation $P$ requires the fate of each source letter $A$ before it passes that letter.
+For every functional $\Psi$ the set
+\[
+   \{(Y,R):P(\Psi(Y,R))=Y,\ \Psi(Y,R)\text{ is total}\}
+\]
+is an effective $\Pi^0_2$ null set. The prediction proof uses only the defining identity, totality, and the absence of permanent $A$'s in the proposed preimage. Require all finite branch comparisons in $P$ to be strict away from the boundary, so that every successful computation satisfies the letter rule exactly. In particular $Q(Y)\not\LT Y\oplus R$ whenever $Y\oplus R$ is $2$-random and $P(Q(Y))=Y$.
+
+We verify the distributional and effective facts used for $Q$. The finite inverse of any list of releases has entropy relative to fair measure at most
+\[
+  \sum_e 3I_eN_ep_e\alpha_e^2 .
+\]
+To see this, compute original letters from the proposed output in opening order, treating releases outside the list as identities. A release in the list is enabled according to previously decoded letters alone.
+Conditional on the entire final carrier and older output letters, the current output letter is uniform under fair measure. Its expected contribution to log density for the inverse is zero if disabled and otherwise
+\[
+ -p_e\log(1-\alpha_e^2)\le 3p_e\alpha_e^2.
+\]
+This proves the estimate by the chain rule for the Jacobian.
+
+For any fixed finite set of letters the finite inverse eventually uses the correct branches, including the finitely many older letters needed by the guards. For the carrier, undoing $j$ steps on the cell just after their protected positions traps its initial value in an interval of length at most $2^j2^{-L_j-k_j^*}$, where $k_j^*$ is the test length at the $j$th release. Every sufficiently late finite inverse lies in the closure of this interval. Indeed the later steps preserve the protected bits, and the first $j$ decisions depend on finitely many final letters and test bits. These lengths tend to zero.
+The entropy bound rules out a positive measure of limits at a dyadic endpoint: the finite inverses would then put a fixed positive mass in arbitrarily short neighborhoods, contrary to the clopen estimate. Hence the limit is computed by $Q$ almost surely. The same estimates pass to the limit and give absolute continuity. In particular the recovered carrier is almost surely irrational. To see the identity in the forward direction on such a recovered input, fix an output prefix. All contributing releases occur by a finite time, including those that decide a visible letter at a later carrier depth. Their branch tests are continuous at the input, so the prefix agrees with that from all sufficiently late finite inverses, which give the prescribed output there. Conversely at a fair input the forward image avoids the exceptional set of the decoder by absolute continuity. Reading the protected bits in opening order recovers the original letters exactly. The original carrier belongs to every shrinking interval, so the reverse identity holds as well.
+
+For a computably selected subproduct of copies with $b$ fixed, the finite direct and inverse entropies add, giving a uniform bound, say $1$. Taking limits as above shows that preimages of open sets of measure $\delta$ have measure at most
+\[
+  R\delta+2/\log R \qquad(R>1)
+\]
+in either direction. Both computations are partial $0'$-computable. For this assertion use the extension of the direct map that leaves permanently pending trials fixed. This extension needs only $C$, since a zero table entry means that the letter stays fixed. A nonzero entry permits a search for its release. Here the interval and branch exceptions are avoided on $2$-randoms.
+Indeed the places where a partial $0'$-computable procedure of almost sure totality fails are covered by countably many null $0'$-effectively closed classes, one for each required output length. Such a class is covered by a relative Martin-Löf test by searching its finite approximations. An incorrect output bit in the composition would be witnessed on an open set, contrary to the almost sure identities. To pull back relative Martin-Löf tests use the displayed estimate with successively larger computable values of $R$ and sufficiently small $\delta$. Thus the products preserve $2$-randomness. They have these properties on the entire random class when permanently pending rows are left unchanged.
+
+Let $D_b^*$ exclude an original $A$ on every permanently pending trial in the columns of row parameter $b$. Its complement has measure at most $\sum_{i,e}2^{-b-i-e-10}\le 2^{-b-8}$. For each opened trial, permanence is decidable in $0'$ by asking whether it ever ends, so these complements form a $0'$-effective test. Choose $b$ with $U\in D_b^*$. Both transformations leave every permanently pending letter unchanged. Thus on these arrays the direct steps used below can be carried out by $P$ without an oracle.
+
+We need a single slope bound for the columns at each random array. In a copy with parameter $u$ the variance sum of the opening-order martingale is at most $2^{-u-8}$ and the expected sum of absolute errors in the log density estimate is at most $2^{-u-6}$. The difference from the release partial sums of the linear terms is bounded by $\sum_e\alpha_e<1$. If the absolute log product exceeds $t+1$, the opening-order maximum exceeds $t/2$ or the error sum exceeds $t/2$. The $L^2$ maximal inequality for martingales bounds the first probability by $16\cdot 2^{-u-8}/t^2$ (apply it first to any finite horizon). Markov's inequality bounds the second by $2\cdot 2^{-u-6}/t$. Together they bound the probability of a log product exceeding $t+1$ in absolute value at any stage by $10\cdot 2^{-u}/t$ for $t\ge1$. Taking dyadic slope thresholds $2^{2^s+2}$, summing over $i$, and shifting $s$ by a constant gives an effective test: strict violations of rational bounds on a finite product are effectively open by finite simulation away from cut points. Consequently a single $H$ suffices on every $2$-random array. The exceptional rational cut points in any finite simulation force the original carrier to be rational, which a random column avoids.
+
+Represent $L$ by computable sets $P_c$ as in Section~\ref{sec:join}. In the finite-subset case take $P_c=c$. Apply the direct maps to $U$ in the columns $P_a$ to obtain a base array $V$. Let $X_c$ be the result of decoding the columns $P_c$ of $V$. Then $X_a=U$. For $P_c\subseteq P_d$ apply $P$ to the excess decoded columns. For $i\in P_c\setminus P_d$, the $i$th column of $X_d$ is the direct one. The rest of $X_d$ supplies an independent tape in the prediction argument, in the sense that this is a $2$-random pair in the fair product space. The null prediction event excludes computing the decoded column of $X_c$ from $X_d$. The join is recovered by selecting the decoded column wherever present, as in \eqref{eq:order}. There is one common top array $T$ obtained by decoding every column. In particular $V\LT X_c\LT T\LT V\oplus C$. This gives the common supplement and the common jump by \eqref{eq:gl}. Since $C$ is $K$-trivial it is low for Martin-Löf randomness \cite{nies}. To conclude that $V\oplus C\ER V$, use van Lambalgen's theorem on $V\oplus R$ when $R$ is random relative to $V$: the join remains random relative to $C$, whence $R$ is random relative to $V\oplus C$.
+
+Finally read the finite lists of Theorem~\ref{th:near} on the individual columns of the global prefix. Apply the lists only on the columns in the symmetric difference, in the appropriate direction. The fully decoded array $T$ supplies a common $H$. A column with any trial started below the cut has $i+1\le\log_2 h(n)$ and at most $\log_2 h(n)$ pending indices. The list size for the product is thus at most
+\[
+ \big(c_H(1+\log_2(h(n)+2))\big)^{\log_2(h(n)+2)}
+\]
+for a fixed constant $c_H$. Its logarithm is $o(h(n))$. These lists are uniformly enumerable given the input prefix. Use a fixed-length index in their finite product, rounding the upper bound up to a computable power of two. This gives $o(h(n))$ in each direction and in particular the stated bound. Each list can be enumerated by running the finite alternatives in parallel. The procedure never needs to recognize the end of a list. For a change in finitely many columns from decoded to direct only a constant list is required. This proves the theorem.
+\end{proof}
+
+\subsection{A low oracle and large domains}
+
+The table above also distinguishes the guarded map from the indicator map of Theorem~\ref{th:spectrum}. For a nontrivial inversion problem in that theorem, a $K$-trivial oracle would give no improvement in the existence of a program of positive success. The guarded map has a different property.
+
+\begin{corollary}\label{cor:small}
+The same computably enumerable $K$-trivial set $C$ suffices for the following assertion at every $\varepsilon>0$. There is a partial computable injection $P$ preserving Martin-Löf randomness, with domain and range of measure greater than $1-\varepsilon$, such that
+\begin{enumerate}
+\item every partial computable randomized inverse has success zero;
+\item a partial $C$-computable function inverts $P$ on its entire range;
+\item $|\la(P^{-1}E)-\la(E)|<\varepsilon$ for every Borel $E$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use a single copy from the proof of Theorem~\ref{th:bundle}, with a fixed order and $b$ large. In the direct partial computation require the source and output carrier to be irrational. This can be arranged by successively witnessing inequality to each rational from finite prefixes, using the unmodified computation for the provisional output. As before, wait for the fate of each source $A$. The only loss of positive measure is from permanent $A$'s, of total probability at most $2^{-b-9}$. The reverse procedure with $C$ recovers every input in this domain: the marker bits recover the letters and the nested interval estimates recover every source digit at an irrational source. This gives injectivity. The prediction argument with the independent tape gives (1).
+
+The full direct map, ignoring permanent trials, is computed almost everywhere by a partial $C$-computable function and agrees on the stated domain. The open-set bound in the proof of Theorem~\ref{th:bundle} thus pulls back tests relative to $C$. Every Martin-Löf random is random relative to $C$, so $P$ preserves randomness.
+
+Finally the finite direct densities $f$ have $\int f\log f\,d\la\le M_b$, with $M_b\le2^{-b-8}$. The pointwise bound
+\[
+ (\sqrt t-1)^2\le t\log t-t+1
+\]
+follows from $\log s\ge1-1/s$ with $s=\sqrt t$, and holds also at zero. Write $f-1=(\sqrt f-1)(\sqrt f+1)$. Cauchy--Schwarz gives $\int|f-1|\,d\la\le2\sqrt{M_b}$. The resulting bound on discrepancies passes to the full map on clopen sets by convergence, then to Borel sets by regularity. Restricting to the domain of $P$ costs at most another $2^{-b-9}$. Choose $b$ to make the sum less than $\varepsilon$. The range is Borel, since it is the set on which the reverse computation followed by $P$ is defined and returns the argument. Taking its complement as $E$ gives the range bound.
+\end{proof}
+
+\section{Three orders of initial segment complexity}\label{sec:marks}
+
+Write $\mathrm C$ for plain Kolmogorov complexity, using roman type to distinguish it from the supplement $C$. Put $\mathrm C_n(X)=\mathrm C(X\up n)$. Define $\le_K$ and $\le_{\mathrm C}$ by bounded one-sided differences of $K_n$ and $\mathrm C_n$, respectively. Thus $X\le_K Y$ means $K_n(X)\le K_n(Y)+O(1)$ for all $n$. Recall that $\le_{rK}$ implies both comparisons. In the plain case, put the bounded conditional instruction first in a field of fixed size, followed by the plain description.
+
+The two requirements on a pair of sequences pull in different directions. We want all their complexity differences to be small. We also want to specify which differences exceed every constant. The next lemma allows us to separate these two tasks.
+
+\begin{lemma}\label{lem:signal}
+Suppose $X$ is $2$-random. For each $m\ge 1$ let a computable procedure give $m2^m$ cut lengths $n$ with corresponding sets $J$ of $m$ positions in $[n,\infty)$. The sets $J$ for the same $m$ are pairwise disjoint. Put $d_m=\lceil 4\log_2(m+1)\rceil$. At some cut for every sufficiently large $m$ all the bits of $X$ in $J$ are zero, and simultaneously
+\begin{align*}
+ K_n(X)&\ge n+K(n)-d_m,\\
+ \mathrm C_n(X)&\ge n-d_m .
+\end{align*}
+\end{lemma}
+\begin{proof}
+For fair $X$ the probability of missing all zero events is $(1-2^{-m})^{m2^m}\le e^{-m}$. At any fixed cut, the probability of failing one of the complexity bounds is at most $c2^{-d_m}$ for a constant $c$. For plain complexity this is counting. For $K$, write $a_n=\sum_{|\sigma|=n}2^{-K(\sigma)}$. We have $\sum a_n\le 1$ and $a_n\le O(2^{-K(n)})$. Indeed, request a description of $n$ of length $j$ whenever the lower approximation to $a_n$ first exceeds $2^{-j}$. The total request weight is at most $2$, which proves the estimate by Kraft--Chaitin. The count of strings violating the prefix-free bound is now at most $O(2^{n-d_m})$.
+
+The bad prefix event at each cut is independent of the zero event at that cut. Consequently the probability of failing the lemma at $m$ is at most
+\[
+ e^{-m}+c m2^{-d_m}.
+\]
+The failure sets are uniformly clopen relative to $\hp$, since both complexity functions are computable there. The bounds are effectively summable, with one integer upper bound for $c$ built into the test. A $2$-random therefore lies in just finitely many of the failure sets.
+\end{proof}
+
+Suppose at those same cuts a second sequence $Y$ has $m$ specified zero bits below $n$ whenever the $J$-event holds for $X$. We will arrange that the positions and $m$ are computable from $n$. Then
+\[
+ K_n(Y)\le n+K(n)-m+O(1),\qquad
+ \mathrm C_n(Y)\le n-m+O(\log(m+1)).
+\]
+For the first description give $n$ by a shortest program, then the $n-m$ other bits. For the second give $m$ in a self-delimiting code and the other bits literally, recovering $n$ from the total. At the cuts in Lemma~\ref{lem:signal}, both differences in the direction from $Y$ to $X$ are at least $m-O(\log(m+1))$.
+
+\begin{theorem}\label{th:orders}
+There is a computably enumerable $K$-trivial set $C$ such that the following holds. Fix an order $h$, a computable set $S\subseteq\omega$ and a $2$-random $U$. There is a family of $2$-randoms $X_P$, indexed by all computable subsets of $\omega$, with $X_S=U$. Write $P\preceq Q$ if $P\subseteq Q$ and $Q\setminus P$ is finite. Then
+\[
+ X_P\LT X_Q\iff P\subseteq Q,\qquad X_{P\cup Q}\ET X_P\oplus X_Q ,
+\]
+\[
+ X_P\le_{rK}X_Q\iff X_P\le_K X_Q
+ \iff X_P\le_{\mathrm C} X_Q\iff P\preceq Q .
+\]
+
+All members have the jump and LR-degree of $U$, and $X_P\oplus C\ET U\oplus C$. For every fixed pair we have
+\[
+ K(X_P\up n\mid X_Q\up n)=o(h(n)),\qquad
+ |K_n(X_P)-K_n(X_Q)|+|\mathrm C_n(X_P)-\mathrm C_n(X_Q)|=o(h(n)).
+\]
+For each conull set $E$ there is a conull set of choices of $U$ for which all members may be taken in $E$, simultaneously for every $h$ and $S$.
+\end{theorem}
+
+\begin{proof}
+Reserve two additional tracks. For example, partition positions by their residues modulo three, using the first track as the array in the proof of Theorem~\ref{th:bundle}. Use $P$ in place of $P_c$ and $S$ in place of $P_a$ there. This gives the first track of $X_P$. In applying the prediction argument include \emph{all} remaining tracks in the extra real. We now specify computable permutations of finite words on the two reserved tracks. Each permutation is a computable measure-preserving bijection with a computable inverse, so the resulting full arrays are $2$-random by the same product argument. Completed blocks always permit exact translation between any two members of the family.
+
+\smallskip
+\noindent\textit{A directed comparison.}
+For two $m$-bit words $x,y$, read as binary integers, use the permutation of Liu \cite[Claim~2.1]{liu}
+\[
+ g_m(x,y)=
+ \begin{cases}
+ (y,0),&x=0,\\
+ (x+1,y+1),&y<x,\\
+ (x,y),&0<x\le y ,
+ \end{cases}
+\]
+where addition is modulo $2^m$. A result $(v,w)$ with $w=0$ comes from $(0,v)$. If $w>0$ and $v=0$ it comes from $(2^m-1,w-1)$. For $0<w<v$ it comes from $(v-1,w-1)$, with all other results unchanged.
+
+In particular, from \emph{any} prefix of the result one can list at most five possibilities for the corresponding input prefix. In the first word the possibilities are zero, the observed prefix, or its predecessor modulo the prefix range. In the second word the first word is already known. Besides the case $(0,v)$, each word of the input is the observed word or its predecessor, allowing for a possible borrow from unseen digits.
+
+At stage $s\ge 1$, for each $i<s$, place $s2^s$ separate $g_s$ blocks on the second track. Begin the stage at a position $b$ with $h(b)\ge s^2$, leaving any gap unchanged. In a block assigned to $i$ let member $P$ use the result of the permutation if $i\in P$ and its input otherwise. Concretely, on the side specified by $S$ take the given bits of $U$ and compute the other side by $g_s$ or its inverse. This is a computable permutation within each block.
+
+Suppose $i\in P\setminus Q$. For $m=s>i$ cut at the end of the first word in each of these $s2^s$ blocks. The second word in $X_P$ gives the set $J$ of Lemma~\ref{lem:signal}. Whenever that word is zero, the first word in $X_Q$ is zero. Thus the lemma gives arbitrarily large values of both
+\[
+ K_n(X_P)-K_n(X_Q),\qquad \mathrm C_n(X_P)-\mathrm C_n(X_Q)
+\]
+at the same lengths. Finitely many missing initial stages in the lemma can be filled by arbitrary disjoint tests.
+
+
+\smallskip
+\noindent\textit{Failure in both directions.}
+On the third track, at each stage $s\ge1$ again leave a gap if needed to ensure $h(b)\ge s^2$ at its start. Place $s2^s$ successive pairs of $s$-bit words. In every pair, interchange the two positions at coordinate $i<s$ just when $i\in P\triangle S$. Thus a translation between $P$ and $Q$ swaps exactly the coordinates of $P\triangle Q$ in the pair.
+
+Suppose the symmetric difference is infinite. For each $m\ge1$ compute the first stage $s$ with $|(P\triangle Q)\cap[0,s)|=m$. Take the first $m2^m$ pairs of this stage. Cut again after the first word of each pair, and take as $J$ the $m$ differing positions in the second word of $X_P$. Zeros there give zeros in the corresponding positions of the first word of $X_Q$. We can recover $s$ from the cut length and compute all specified positions using the programs for $P,Q$. The argument works in either order of the pair, so both numerical comparisons fail in both directions.
+
+
+\smallskip
+\noindent\textit{Upper bounds.}
+At a physical cut, each reserved track has at most one unfinished block. If $P\preceq Q$, the translation from $X_Q$ to $X_P$ uses at most five choices on the second track, and at most $2^{|Q\setminus P|}$ on the third. The array on the first track costs a constant list as well. Together with the lower bounds this proves the three equivalences for initial segments.
+
+For arbitrary $P,Q$, the missing part of either current block at stage $s$ can be guessed with at most $2s$ bits. As $s\le\sqrt{h(n)}$ for any stage already begun at a cut of length $n$, the total index cost on all tracks is $o(h(n))$. A fixed field length computed from $n$ suffices for the conditional description. For a numerical comparison precede the program for the given string by a self-delimiting list index, then translate. For plain programs one can double the index length and add a constant, still within $o(h(n))$.
+
+In the Turing comparisons one may always translate the reserved tracks exactly. The array argument therefore gives the stated order, joins, supplement, jump and LR properties. Finally use that all the transformations used to pass from $U$ to a member preserve nullity under preimage. Take a conull Borel subset of $E$ and intersect its preimages for all possible choices of the order program, $b,S,P$. There are only countably many. This proves the last assertion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:both}
+Fix $h$ and $U$ as in Theorem~\ref{th:orders}. A single family with the common supplement and all the bounds of that theorem realizes the following two kinds of diagrams through $U$.
+\begin{enumerate}
+\item The finite subsets of $\omega$ ordered by inclusion, with any designated finite subset sent to $U$, and the same order for Turing, $rK$, $K$ and plain complexity.
+\item Every countable join-semilattice in the Turing degrees, with any designated element sent to $U$ and all distinct members incomparable for both $K$ and plain complexity.
+\end{enumerate}
+All diagrams preserve Turing joins. Given a conull class $E$, almost every $U$ admits all these diagrams inside $E$. In particular one can require the chain in Theorem~\ref{th:chain} to be strictly increasing in all four orders while all pairwise complexity differences are $o(h(n))$.
+\end{corollary}
+\begin{proof}
+Use the even numbers as $S$. For a designated finite set $a$ choose a computable injection $f$ taking $a$ into the evens and its complement into the odds. Represent $c$ by $(S\setminus f[a])\cup f[c]$. All differences are finite and the representative of $a$ is $S$.
+
+For the second diagram take the homomorphism space in Section~\ref{sec:join} and split it according to the value at $a$. Both parts are nonempty by the constant homomorphisms. Take a continuous surjection from Cantor space onto each part. Evaluate the one with value $1$ on the even indices and the other on the odd indices, in each case using a computable dense sequence with infinite repetitions. Each fixed coordinate still gives a computable set. Every nonempty separating clopen set is now hit infinitely often, as required.
+
+
+The conull assertion follows from Theorem~\ref{th:orders}. For the chain take the increasing initial intervals of $\omega$ in the first diagram and apply Lemma~\ref{lem:obstruction}.
+\end{proof}
+
+\subsection{A distributive lattice in one truth-table degree}
+
+Using only the directed blocks gives another consequence. Merkle and Stephan \cite[Theorems~20, 22 and~23]{ms} realized joins and meets of complexity degrees by pointwise maxima and minima. They also obtained embeddings in which whole complexity degrees are contained in one Turing degree under suitable hypotheses. Wang \cite[Theorem~11.3]{wang} obtains this phenomenon with a common random source, by varying the times at which its bits are revealed. Here the truth-table assertion concerns the chosen representatives. We keep every representative $2$-random, place one of them in advance, and impose the same lattice operations also for the conditional comparison.
+
+\begin{theorem}\label{th:lattice}
+For each order $h$, each $2$-random $U$, each countable distributive lattice $L$ and each $a\in L$, there is a family of $2$-randoms $V_c$, $c\in L$, with $V_a=U$, inducing a lattice embedding into each of the full $rK$-, $K$- and plain complexity degrees. All the representatives are truth-table equivalent. Each translation uses at most $n+h(n)$ bits for the first $n$ bits, and the excess use can be taken to be $o(h(n))$.
+\end{theorem}
+
+\begin{proof}
+First take the lattice of computable sets with an arbitrary computable set $S$ designated. Use just the second track in the proof of Theorem~\ref{th:orders}, now occupying all positions, starting each stage only where $h(b)\ge4s^2$. All maps between the resulting members are computable permutations on successive blocks of at most $2s$ bits. In particular the queries for each prefix can be fixed before seeing any answers, giving the truth-table reductions with the stated use. They preserve $2$-randomness. The five choices and Lemma~\ref{lem:signal} give
+\[
+ V_P\le_{rK} V_Q\iff V_P\le_K V_Q\iff V_P\le_{\mathrm C}V_Q\iff P\subseteq Q.
+\]
+
+At every cut length $n$, the unfinished block, if any, belongs to just one index $i$. The prefix of $V_{P\cup Q}$ can therefore be computed exactly from one of $V_P\up n,V_Q\up n$. Choose a set containing $i$ if either one does, and translate all completed blocks. The analogous assertion for the intersection uses a set omitting $i$ if available. These choices are computable from $n$ using $P,Q$.
+
+
+Consequently $K_n(V_{P\cup Q})$ and $K_n(V_{P\cap Q})$ agree up to additive constants with the pointwise maximum and minimum of the two functions. The same holds for $\mathrm C_n$. These formulas give least upper bounds and greatest lower bounds among all reals. For $rK$, given any common upper bound, use one of the two bounded instructions to obtain the selected prefix, then translate to the union. Given the prefix for the intersection, translate first to the selected prefix and then use its instruction for any common lower bound. The translations at a cut where the block agrees work in both directions.
+
+Finally use the closed space of maps $L\to\{0,1\}$ preserving both binary joins and binary meets. They separate $c\not\le d$: extend the principal ideal below $d$ to an ideal $I$ maximal omitting $c$. If $x,y\notin I$, then $c\le x\vee i$ and $c\le y\vee j$ for some $i,j\in I$. Distributivity gives
+\[
+ c\le(x\vee i)\wedge(y\vee j)\le (x\wedge y)\vee i\vee j ,
+\]
+so $x\wedge y\notin I$. The indicator of the complement is the desired map. As in Section~\ref{sec:join}, sampling the homomorphisms along a continuous image of a computable dense sequence gives computable sets for every element. Take $S$ to be the set for $a$.
+\end{proof}
+
+A constant excess use in both directions would make the two initial segments interconvertible with bounded advice. It would collapse all three comparisons to equivalences. The unbounded allowance in Theorem~\ref{th:lattice} is thus necessary as soon as $L$ has two distinct elements.
+
+\section{Prescribing the finite differences}\label{sec:idealdiff}
+
+In Theorem~\ref{th:orders} a Turing comparison survives all three initial segment comparisons precisely when the two index sets differ on only finitely many positions. How much freedom does this leave in choosing a diagram? For a finite semilattice one can prescribe any congruence. For countable semilattices the obstruction has a description in terms of ideals.
+
+Let $L$ be a countable join-semilattice and let $\sim$ be a congruence, that is, an equivalence relation respected by joins. An ideal here is a nonempty lower set closed under joins. For $x\le y$ with $x\sim y$ take all ideals containing $x$ maximal among ideals omitting $y$. Write $\mathcal M$ for the union of these families over such pairs. An ideal separates two elements if it contains exactly one of them.
+
+\begin{proposition}\label{prop:fibres}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There is a join-embedding $x\mapsto P_x$ into sets under union such that $P_x\triangle P_y$ is finite exactly when $x\sim y$.
+\item Every two equivalent elements are separated by only finitely many members of $\mathcal M$.
+\item For any $a\in L$ there is an embedding as in (1) by computable subsets of $\omega$ with $P_a$ the even numbers.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose (1) holds. Every $I\in\mathcal M$ must occur as the zero set of a coordinate. Indeed let $x\in I$ and let $I$ be maximal omitting $y$, where $x\le y$ and $x\sim y$. Given finitely many members of $I$, their join with $x$ is still in $I$ and hence does not dominate $y$. Some position in the finite set $P_y\setminus P_x$ is absent from the sets for all those members. By finiteness, a single position works for all members of $I$. Its zero set is an ideal containing $I$ and omitting $y$. Maximality gives equality. Thus distinct ideals separating a fixed pair require distinct positions in the symmetric difference, proving (2).
+
+Assume (2). Each ideal in $\mathcal M$ separates an equivalent pair, so $\mathcal M$ is countable. Let $H$ be the closed space of homomorphisms from $L$ to $\{0,1\}$ constant on each congruence class. Apply the even and odd construction of Corollary~\ref{cor:both} to $L/{\sim}$ and pull back. This gives $g_n\in H$ visiting each nonempty relatively open set infinitely often, with $g_n(a)=1$ just at even $n$. Each set $\{n:g_n(x)=1\}$ is computable.
+
+Enumerate $\mathcal M$ without repetitions and let $f_j$ be the homomorphism vanishing exactly on its $j$th ideal. On any given finite part of $L$ all but finitely many $f_j$ agree with some member of $H$. Otherwise take a convergent subsequence of exceptions in the compact space $\{0,1\}^L$. Its limit is a homomorphism, constant on equivalent pairs by (2), and agrees on that finite part with every sufficiently late member of the subsequence.
+
+
+Exhaust $L$ by increasing finite parts starting with $\{a\}$. Replace a distinct $g_{n_j}$ by each $f_j$, matching on the largest of the first $j+1$ parts where a match in $H$ is possible. A match on $\{a\}$ always exists. Each fixed coordinate of $L$ now sees only finitely many changes, so its set $P_x$ stays computable. This is a nonuniform construction. The anchor was preserved and the pattern of finite differences is unchanged. Distinct classes are still separated infinitely often.
+
+For order reflection, take $c\not\le d$. If their classes are not ordered in this direction the original coordinates already suffice, even after finitely many changes at $c,d$. Otherwise $d\sim c\vee d$. Extend the principal ideal of $d$ to an ideal maximal omitting $c\vee d$, for instance by trying successive elements of the countable semilattice. This ideal belongs to $\mathcal M$ and contains $d$ but omits $c$. Its coordinate gives $P_c\not\subseteq P_d$. This proves (3), and (3) implies (1).
+\end{proof}
+
+The condition always holds for finite $L$. In that case, or whenever (2) holds, Theorem~\ref{th:orders} realizes the Turing order of $L$ with joins and with each of the three complexity orders given by
+\[
+ c\le d\quad\text{and}\quad c\sim d .
+\]
+For instance a finite Turing chain can be split into consecutive groups, with strict complexity comparisons within a group and incomparability across groups.
+
+
+Finiteness of all order intervals would not suffice for the indiscrete congruence. Consider the finite subsets of $\omega\cup\{\ast\}$ subject to the rule that a set containing two different integers must contain $\ast$. Join by taking union and adding $\ast$ if required. Every interval is finite, yet for every $i$ the ideal $\{\varnothing,\{i\}\}$ is maximal omitting $\{\ast\}$. All these ideals separate $\varnothing$ from $\{\ast\}$. This example concerns the representation by sets in Proposition~\ref{prop:fibres}. It leaves open what other families of random reals might realize.
+
+\section*{Scope of the formal checks}
+The accompanying Lean files verify finite parts of the proof. They cover the local rearrangement, the logarithmic estimates, the finite entropy bound on event probabilities, the prediction tree estimate, the charge for repeated requests, the lists at a cut under the stated nesting and slope hypotheses, and the arithmetic of Liu's block. They also verify a finite counting estimate for Lemma~\ref{lem:signal}, an abstract comparison argument for joins and meets, and the set-valued part of Proposition~\ref{prop:fibres}. The latter gives (1) from (2) by taking one coordinate per required ideal and infinitely many copies of the principal-ideal tests of the quotient. The computable representation uses the compactness argument in the text.
+
+The effective schedules, the limiting measure and randomness arguments, the translations from descriptions to complexity bounds and the theorems about infinite reals are proved in the text. The finite enumerations in the accompanying programs check examples of the maps and prefix partitions independently.
+
 \section*{Acknowledgment}
-Zirun Nie asked for work on open problems in computability theory and, in particular, for a method that would answer related questions together. Astra, the GPT-6-family assistant in OpenAI Codex, developed the indicator construction, the analysis of inversion oracles, the relative description estimate and the semilattice argument, checked the sources, and wrote the paper and the finite verification program.
+Zirun Nie asked for work on open problems in computability theory and encouraged revisiting the questions left open in earlier papers. Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, compared them with the literature, wrote the manuscript and the verification programs, and formalized the indicated parts in Lean.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -539,5 +984,17 @@ J. S. Miller and L. Yu, \href{https://doi.org/10.1090/S0002-9947-08-04395-X}{On 
 A. Nies, F. Stephan and S. A. Terwijn, \href{https://doi.org/10.2178/jsl/1120224726}{Randomness, relativization and Turing degrees}, \emph{J. Symbolic Logic} 70 (2005), 515--535.
 \bibitem{vl}
 M. van Lambalgen, \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/axiomatization-of-randomness/98F1B877892F4E1031AE02BC24AC4B26}{The axiomatization of randomness}, \emph{J. Symbolic Logic} 55 (1990), 1143--1167.
+\bibitem{rkl}
+G. Barmpalias and L. Liu, \href{https://arxiv.org/abs/2610.39174v1}{Martin-Löf randomness and $rK$-reducibility}, arXiv:2610.39174v1 (2026).
+\bibitem{dhl}
+R. G. Downey, D. R. Hirschfeldt and G. LaForte, \href{https://doi.org/10.1016/j.jcss.2003.07.004}{Randomness and reducibility}, \emph{J. Comput. System Sci.} 68 (2004), 96--114.
+\bibitem{liu}
+L. Liu, \href{https://arxiv.org/abs/2609.11054v2}{There is no maximal $K$-degree}, arXiv:2609.11054v2 (2026).
+\bibitem{ms}
+W. Merkle and F. Stephan, \href{https://doi.org/10.1109/CCC.2007.17}{On C-degrees, H-degrees and T-degrees}, in \emph{Proc. 22nd IEEE Conference on Computational Complexity}, 2007, 60--69. Theorem numbers refer to the \href{https://www.comp.nus.edu.sg/~fstephan/chtdeg.ps}{authors' manuscript}.
+\bibitem{nies}
+A. Nies, \href{https://doi.org/10.1016/j.aim.2004.10.006}{Lowness properties and randomness}, \emph{Adv. Math.} 197 (2005), 274--305.
+\bibitem{wang}
+Y. Wang, \href{https://arxiv.org/abs/2611.38265v1}{Incompatibility and the existential theory of the $K$-degrees}, arXiv:2611.38265v1 (2026).
 \end{thebibliography}
 \end{document}

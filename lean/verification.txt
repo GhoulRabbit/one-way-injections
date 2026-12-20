@@ -1,0 +1,94 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+CarrierBack.lean  SHA-256 d391f0a180ff1dc3248a714e1c3ccecda78e95c23a9dad8bf835f6953faf94b7
+  Carrier.read_range [Classical.choice, Quot.sound, propext]
+  Carrier.step_read [Classical.choice, Quot.sound, propext]
+  Carrier.read_test_iff [Classical.choice, Quot.sound, propext]
+  Carrier.dyadic [Classical.choice, Quot.sound, propext]
+CarrierCost.lean  SHA-256 12ea157bcb66cca2c6d171a66fe775589ba57078868e8232c0ab9ce6abf985de
+  Carrier.log_floor [Classical.choice, Quot.sound, propext]
+  Carrier.direct_cost [Classical.choice, Quot.sound, propext]
+  Carrier.inverse_cost [Classical.choice, Quot.sound, propext]
+  Carrier.log_error [Classical.choice, Quot.sound, propext]
+  Carrier.log_change [Classical.choice, Quot.sound, propext]
+CarrierDensity.lean  SHA-256 aee31f404f55257071f1b59a4a01a4fa00efded2f7a06170dc758af1ccb73e57
+  Carrier.ent_floor [Classical.choice, Quot.sound, propext]
+  Carrier.ent_point [Classical.choice, Quot.sound, propext]
+  Carrier.event_bound [Classical.choice, Quot.sound, propext]
+CarrierGuard.lean  SHA-256 42de30567776d041c15dbfcabe6f0f909951b2638e3924dba9f94a486876e979
+  Carrier.mark_spec [Classical.choice, Quot.sound, propext]
+  Carrier.reverse_unique [Classical.choice, Quot.sound, propext]
+  Carrier.forward_pending_agree [Classical.choice, Quot.sound, propext]
+  Carrier.first_only [Quot.sound, propext]
+  Carrier.reverse_count [Classical.choice, Quot.sound, propext]
+  Carrier.forward_count [Classical.choice, Quot.sound, propext]
+CarrierKraft.lean  SHA-256 543de2b620ea3d04fd28bbc21af0f89ffd85f311e316d0f2f2eb631987476081
+  Carrier.all_repeats [Quot.sound, propext]
+  Carrier.repeated_budget [Classical.choice, Quot.sound, propext]
+  Carrier.discard_bound [Classical.choice, Quot.sound, propext]
+CarrierPack.lean  SHA-256 0f012008c4811939ec4432e04e8c5da54237f4278c1e26b6c826e0519e0df29a
+  Carrier.separate [Classical.choice, Quot.sound, propext]
+  Carrier.cell_packing [Classical.choice, Quot.sound, propext]
+  Carrier.list_length [Classical.choice, Quot.sound, propext]
+CarrierPredict.lean  SHA-256 68bf0abb0dae58a0a77997a542d8986b87bb463c80ca6eb27b6eb6adc4c21c49
+  Carrier.adaptive [Classical.choice, Quot.sound, propext]
+  Carrier.exponential [Classical.choice, Quot.sound, propext]
+  Carrier.prediction_bound [Classical.choice, Quot.sound, propext]
+CarrierSchedule.lean  SHA-256 1c4bc27adf0cd0a710894e5feb65e70445536b9739c40139bf063e5fb8bc1ed0
+  Carrier.Timing.causal [Classical.choice, Quot.sound, propext]
+  Carrier.Timing.protected_frame [Classical.choice, Quot.sound, propext]
+  Carrier.Timing.variants [Classical.choice, Quot.sound, propext]
+CarrierSlope.lean  SHA-256 6f46ace26b3c18b27174e2ba8caf885a53a5938eb2d7becdcbdc0a875a001739
+  Carrier.log_linear [Classical.choice, Quot.sound, propext]
+  Carrier.running [Classical.choice, Quot.sound, propext]
+  Carrier.outstanding [Classical.choice, Quot.sound, propext]
+CarrierStep.lean  SHA-256 c830dae7330c75cbbfb4cdbe3ba343e680b3a82930b25c84ae7430aa00281d83
+  Carrier.step_range [Classical.choice, Quot.sound, propext]
+  Carrier.read_step [Classical.choice, Quot.sound, propext]
+MarkBlock.lean  SHA-256 11ee7a3e12f3f8259f52732a6f68f5f600c1822a58dc6bc36851d5fbbe2596ed
+  Marks.back_perm [Classical.choice, Quot.sound, propext]
+  Marks.perm_back [Classical.choice, Quot.sound, propext]
+  Marks.perm_range [Classical.choice, Quot.sound, propext]
+  Marks.back_range [Classical.choice, Quot.sound, propext]
+  Marks.detects [Classical.choice, Quot.sound, propext]
+MarkFibre.lean  SHA-256 9bf7326d9a3f3a7baf2404049c9a3a991ef58e78211b283d62f5259caf6a2e6e
+  Marks.outside [Classical.choice, Quot.sound, propext]
+  Marks.inside [Classical.choice, Quot.sound, propext]
+  Marks.diff_iff [Classical.choice, Quot.sound, propext]
+  Marks.realization_iff [Classical.choice, Quot.sound, propext]
+MarkIdeals.lean  SHA-256 f4d58b459383d38a6563f7d6658daba89d751f6fe3f6c4dc5b355c8af1fb3be8
+  Marks.collect [Classical.choice, Quot.sound, propext]
+  Marks.forced [Classical.choice, Quot.sound, propext]
+  Marks.finite_separation [Classical.choice, Quot.sound, propext]
+  Marks.zeroAt_ideal []
+MarkLattice.lean  SHA-256 4b0364f6993dffe179433f8f570a72a68c734bf03fb6148d58c04a603017124c
+  Marks.join_full [propext]
+  Marks.meet_full [propext]
+  Marks.gap_compose [Quot.sound, propext]
+MarkList.lean  SHA-256 f1718544299ca182611bd73577060d2275f55eac27a7ee5e5da061bad2f59375
+  Marks.borrow [Quot.sound, propext]
+  Marks.first_spec [Quot.sound, propext]
+  Marks.second_spec [Classical.choice, Quot.sound, propext]
+  Marks.first_bound [Quot.sound, propext]
+  Marks.second_bound [Quot.sound, propext]
+MarkPrime.lean  SHA-256 d96e601669736d81b7f3d815b1ba81e8bfffa8db9a95260e606f4882b9ef540c
+  Marks.bounds [Classical.choice, Quot.sound, propext]
+  Marks.prime [Classical.choice, Quot.sound, propext]
+  Marks.separate [Classical.choice, Quot.sound, propext]
+  Marks.enlarged []
+MarkRepresent.lean  SHA-256 10b7ba00ab551665be7eefc72eddbab067f9004d9c3535e3694f37d52b45d359
+  Marks.max_avoiding [Classical.choice, Quot.sound, propext]
+  Marks.code_join [Classical.choice, Quot.sound, propext]
+  Marks.code_view [Classical.choice, Quot.sound, propext]
+  Marks.lower_char []
+MarkSignal.lean  SHA-256 a3f4502ca2feabfc382fe28d1c2593ac32b5f95bf1d389a112e9dedff504de83
+  Marks.fail_cover [Classical.choice, Quot.sound, propext]
+  Marks.fail_count [Classical.choice, Quot.sound, propext]
+  Marks.signal_bound [Classical.choice, Quot.sound, propext]
+  Marks.zero_tests [Classical.choice, Quot.sound, propext]
+
+18 local modules passed.
+Exit status 0.
