@@ -2,7 +2,7 @@
 
 The 18 local modules use Lean 4.19.0 and the mathlib revision pinned in [lakefile.toml](lakefile.toml). [verification.txt](verification.txt) lists hashes and the axiom audit for 68 theorems. The verifier treats warnings as errors and permits only propext, Classical.choice and Quot.sound. Some results depend on fewer axioms.
 
-## What was checked
+## Scope of formal verification
 
 | Part of the paper | Formal result |
 | --- | --- |
