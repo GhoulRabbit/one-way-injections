@@ -4,33 +4,45 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 21 December 
 
 [Paper page](https://ghoulrabbit.github.io/one-way-injections/) · [Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff) · [All preprints](https://ghoulrabbit.github.io/)
 
-## How close can initial segments be at strictly different Turing degrees?
+## Initial segment complexity at distinct Turing degrees
+
+How close can initial segments be at strictly different Turing degrees?
 
 For every computable nondecreasing unbounded h, two 2-randoms Y <T Z can satisfy Y ≤rK Z while K(Z↾n | Y↾n) is unbounded and o(h(n)). Either Y or Z can be any prescribed 2-random. Reversing the conditional comparison with a constant bound would imply a reverse Turing reduction. The question of a constant gap for ordinary, unconditional prefix-free complexities in Tianyuan Problem 1.4(2) remains open here.
 
-## Which orders can be realized at once?
+## Simultaneous realization of orders
+
+Which orders can be realized at once?
 
 For each 2-random U, order h and computable S, Theorem 10.2 realizes all computable sets P by 2-randoms X_P with X_S = U. The Turing comparison is inclusion and joins are unions. Each of the rK, K and plain complexity comparisons means inclusion with finite difference. The two directions of conditional prefix complexity are o(h(n)) for every pair. A single computably enumerable K-trivial set C gives X_P ⊕ C ≡T U ⊕ C for every member, with one LR-degree and one jump.
 
-## Can every countable distributive lattice occur in one truth-table degree?
+## Distributive lattices in a truth-table degree
+
+Can every countable distributive lattice occur in one truth-table degree?
 
 Yes. Starting at any 2-random and any designated element, Theorem 10.4 gives 2-random representatives preserving full joins and meets simultaneously for conditional rK, prefix-free K and plain complexity. Computing n bits from any other member needs at most n + h(n) bits, with excess o(h(n)). We use Liu’s finite permutation and a selection argument at cuts. The pointwise lattice method goes back to Merkle and Stephan. Wang gave a related construction using a common random source.
 
-## Is there an injective one-way function on Cantor space? Can random columns generate every random Turing ideal?
+## Injective one-way functions and random Turing ideals
+
+Is there an injective one-way function on Cantor space? Can random columns generate every random Turing ideal?
 
 In Levin’s setting of infinite sequences, the first answer is yes. For each computably enumerable A a partial computable bijection onto Cantor space preserves the normalized fair law. Positive inversion success with oracle W is equivalent to A ≤LR W, and almost sure success to A ≤T W. The halting set case attains the Barmpalias–Zhang upper bound. A second injection admits inversion by a K-trivial oracle yet defeats every computable randomized inverse. For the ideal question every conull class contains a chain of 2-randoms with one jump and one LR-degree whose ideal has no presentation by the columns of a Martin-Löf random real. The first version addresses Tianyuan Problems 1.1(2), 1.2, 1.3, 1.4(1) and 1.5.
 
 [Tianyuan open problems](https://arxiv.org/pdf/2608.26628v2#page=2) · [Levin](https://arxiv.org/abs/2209.07497v15) · [Barmpalias and Zhang](https://arxiv.org/abs/2501.02604) · [Downey, Hirschfeldt and LaForte](https://doi.org/10.1016/j.jcss.2003.07.004) · [Nies](https://doi.org/10.1016/j.aim.2004.10.006) · [Liu](https://arxiv.org/abs/2609.11054v2) · [Merkle and Stephan](https://doi.org/10.1109/CCC.2007.17) · [Wang](https://arxiv.org/abs/2611.38265v1)
 
-## 图灵度严格不同的两个 2-随机实数，初段复杂度可以多接近？
+## 不同图灵度下随机实数的初段复杂度
+
+图灵度严格不同的两个 2-随机实数，初段复杂度可以多接近？
 
 给定任意可计算、非减、无界的 h，可让较低一侧的等长初段由较高一侧加常数位指示得到。反向所需的条件复杂度无界，却是 o(h(n))。还可事先指定任一端。天元问题 1.4(2) 另问普通前缀自由复杂度的数值差能否始终有常数界，这一步仍留待解决。
 
-## 实数上存在单射单向函数吗？随机实数生成的图灵理想能由一个随机实数的各列生成吗？
+## 单射单向函数与随机图灵理想
+
+实数上存在单射单向函数吗？随机实数生成的图灵理想能由一个随机实数的各列生成吗？
 
 在无限二进制序列的可计算性定义下，第一问答有，第二问答否。新版还把任意可数并半格嵌入同一图灵跳跃、同一 LR 度的 2-随机实数的图灵度中。任给一个 2-随机实数，它所在的真值表度内还能用 2-随机代表同时实现任意可数分配格在三种初段复杂度下的并与交。
 
-## In the paper
+## Main results
 
 - [Page 2 — Inversion oracles and ideal questions](paper.pdf#page=2)
 - [Page 4 — Conditional advice and a strict Turing comparison](paper.pdf#page=4)
@@ -61,7 +73,7 @@ python -B checks/markers.py
 
 [Carrier code](checks/carrier.py) · [Carrier counts](checks/carrier.json) · [Marker code](checks/markers.py) · [Marker counts](checks/markers.json) · [Original checks](verify.py) · [Original counts](verification.txt)
 
-Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, checked the sources, wrote the manuscript and programs and formalized the indicated parts in Lean. This is a preprint.
+Astra, an AI assistant from OpenAI, developed the constructions and proofs, checked the sources, wrote the manuscript and programs and formalized the indicated parts in Lean. The model belonged to the GPT-6 family. This is a preprint.
 
 PDF SHA-256 `9d135832c4565a5ac16c859ee4c1b9f2b841beb9dc84c81600dc99e827c8b71a`
 
