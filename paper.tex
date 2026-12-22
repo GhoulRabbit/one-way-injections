@@ -107,7 +107,7 @@ Every conull subset of $\Ca$ contains a strictly increasing chain $B$ of $2$-ran
 
 This answers the injectivity question and the ideal questions of the Tianyuan list \cite[pp.~1--3]{tian}. Problem~1.5 and Problem~1.4(1) have affirmative answers. Problems~1.1(2) and~1.2 have negative answers, and Problem~1.3 has an affirmative answer. In Problem~1.2 one may already take the target conull set to be $\ML$. Our no-relative-random assertion quantifies over the \emph{generators} of the chain. If that quantifier in Problem~1.4(3) is read as ranging over the entire ideal, the ideal contains a computable real and the assertion for that real fails. The distinction is substantive.
 
-\subsection{How close can the initial segments be?}
+\subsection{Bounds on the complexity of corresponding prefixes}
 
 Take $Y\ST Z$ as in Theorem~\ref{th:embed}. Prefixes of $Y$ are computable from $Z$, but the procedure may look arbitrarily far past the corresponding prefix of $Z$. Can a constant number of extra bits repair this loss, in either direction? If $K$ denotes prefix-free complexity, the numerical question of \cite[Problem~1.4(2)]{tian} asks for $2$-randoms with
 \[
@@ -142,7 +142,7 @@ Barmpalias, Lewis and Soskova showed that every LR-degree contains infinite chai
 
 Liu \cite[Theorem~1.4]{liu} obtains a strict increase of both prefix-free and plain initial segment complexity within a truth-table degree of a random real. We use his finite permutation to decide the direction of a strict comparison. The source of the strict \emph{Turing} comparison is the separate prediction argument. Barmpalias and Liu \cite{rkl} study the existence of a Martin-Löf random $rK$-upper bound for a given real. Here both sides are random, and we prescribe the relation between the two Turing degrees.
 
-\section{Moving one indicator}
+\section{Relocation of a single indicator}
 
 \subsection{The operation on a row}
 
@@ -223,7 +223,7 @@ $F$ preserves Martin-Löf randomness relative to every oracle.
 For an effectively open output set relative to the oracle, enumerate the inputs that have already produced one of its defining prefixes. The resulting set is effectively open relative to the same oracle. Keeping just the prefix-minimal strings in the defining enumeration for the measure estimate gives a disjoint family of output cylinders. Lemma~\ref{lem:product} bounds the input measure by the output measure. Pulling back a test this way proves the result.
 \end{proof}
 
-\section{What a successful inverse must predict}\label{sec:late}
+\section{Prediction requirements for partial inverses}\label{sec:late}
 
 The release times are now fixed, but a proposed inverse need not be aware of our row description. We give a necessary and sufficient condition on an oracle $W$ for inversion with positive probability.
 
@@ -459,7 +459,7 @@ We recall two standard facts. By the generalized lowness theorem of Sacks and St
 \end{equation}
 Also a computable permutation of bit positions preserves relative randomness. In particular an array of random bits here can be regrouped as one row joined to the remaining array. Projections onto computably chosen infinite subsequences preserve relative randomness by pulling back tests.
 
-\subsection{Placing a given real at a given element}
+\subsection{Realization at a prescribed semilattice element}
 
 Fix a $2$-random real $X$ and a computable $S_0\subseteq\omega$. We construct a family of reals $Z_P$ indexed by \emph{all computable sets} $P\subseteq\omega$ such that $Z_{S_0}=X$ and
 \begin{equation}\label{eq:order}
@@ -564,7 +564,7 @@ The unbounded conditional error is sharp in the sense that a bounded one would g
 
 We use one track for letters and one as the binary expansion of a number $u\in [0,1)$, called the carrier. Put the carrier bits in even positions and the letter track in odd positions, numbering from zero. Unused bits stay fixed. Dyadic endpoints and exact hits of the finitely many rational cuts at any finite stage can be omitted, a null exception. At a cut in the two tracks we always count \emph{physical} bits, in the original interleaved order.
 
-\subsection{A rare change and its price}
+\subsection{Complexity estimates for rare changes}
 
 Take a uniform letter on $q=2^a$ symbols, write $p=1/q$, and distinguish $A=0$ and one letter $B\ne A$. For an integer $k\ge3$ set $\beta=2^{-k}$ and $\alpha=\beta/(1-\beta)$. Retain the first $L$ carrier bits and write $r$ for the remaining fractional part. On this letter and residual coordinate perform the following transformation.
 \[
@@ -652,7 +652,7 @@ Taking $j=Np/2$, the conditional measure of success is at most
 \]
 a contradiction. Taking the countable union over the functionals gives strictness for almost every input in $D$.
 
-\subsection{Paying once for a pending change}
+\subsection{A single charge for a pending change}
 
 We next verify uniform control of the accumulated slope along almost every true path. For a release at index $e$ put
 \[
@@ -956,7 +956,7 @@ The accompanying Lean files verify finite parts of the proof. They cover the loc
 The effective schedules, the limiting measure and randomness arguments, the translations from descriptions to complexity bounds and the theorems about infinite reals are proved in the text. The finite enumerations in the accompanying programs check examples of the maps and prefix partitions independently.
 
 \section*{Acknowledgment}
-Zirun Nie asked for work on open problems in computability theory and encouraged revisiting the questions left open in earlier papers. Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, compared them with the literature, wrote the manuscript and the verification programs, and formalized the indicated parts in Lean.
+I asked for work on open problems in computability theory and encouraged revisiting the questions left open in earlier papers. Astra, an AI assistant from OpenAI, developed the constructions and proofs, compared them with the literature, wrote the manuscript and the verification programs, and formalized the indicated parts in Lean. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{99}
 \raggedright

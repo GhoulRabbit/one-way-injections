@@ -63,7 +63,7 @@ python -B checks/markers.py
 
 Astra, the GPT-6-family assistant in OpenAI Codex, developed the constructions and proofs, checked the sources, wrote the manuscript and programs and formalized the indicated parts in Lean. This is a preprint.
 
-PDF SHA-256 `6ec6a7777f4f0ef00f4c31ff79fdfd91095fb4f8452a1308d319a80834a3378f`
+PDF SHA-256 `9d135832c4565a5ac16c859ee4c1b9f2b841beb9dc84c81600dc99e827c8b71a`
 
 ## Citation and versions
 
